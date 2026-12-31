@@ -1,0 +1,1 @@
+Open Settings and tap the globe. Search for a language, switch to it, and relaunch to check that it sticks. Try Arabic or Traditional Chinese. The airplane now moves by default and stops when iOS Reduce Motion is on.

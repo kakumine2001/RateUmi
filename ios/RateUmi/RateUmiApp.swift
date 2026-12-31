@@ -15,6 +15,9 @@ final class Store {
   private let cache = FileManager.default.urls(
     for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "Rates.json")
   var locale: Locale { Locale(identifier: wallet.language) }
+  var direction: LayoutDirection {
+    locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
+  }
 
   init() {
     let bundle = Bundle.main
@@ -33,6 +36,7 @@ final class Store {
       saved.cards.count == 1 || saved.target != nil
     {
       wallet = saved
+      wallet.language = AppLanguage.resolve(saved.language)
     } else {
       wallet = Wallet(pair: Currency.pair(list))
     }
@@ -103,6 +107,7 @@ struct RateUmiApp: App {
       Home(store: store)
         .preferredColorScheme(.dark)
         .environment(\.locale, store.locale)
+        .environment(\.layoutDirection, store.direction)
         .tint(.rateUmi)
         .task(id: scene) {
           if !monitoring {
@@ -232,6 +237,9 @@ struct Home: View {
     }
     .sheet(item: $page) { item in
       Panel(store: store, page: item, replacing: replacing)
+        .id(store.direction)
+        .environment(\.locale, store.locale)
+        .environment(\.layoutDirection, store.direction)
     }
   }
 
@@ -270,7 +278,7 @@ struct Home: View {
         store.wallet.activate(code, table: store.table)
       }
       .accessibilityLabel(code).accessibilityAddTraits(.isButton)
-      Landmark(code: code, active: active, moving: store.wallet.motion && !reduced)
+      Landmark(code: code, active: active, moving: !reduced)
         .frame(width: height * 1.22, height: height).offset(x: 12)
         .opacity(value.count > 8 ? 0.32 : 1).allowsHitTesting(false)
       VStack(spacing: 4) {
@@ -328,7 +336,8 @@ struct Home: View {
           .tint(active ? .black : .rateUmi).accessibilityLabel(code + " " + store.t("amount"))
         }
       }.padding(.horizontal, 19).padding(.vertical, 15)
-    }.frame(height: height).clipShape(RoundedRectangle(cornerRadius: 26))
+    }.environment(\.layoutDirection, .leftToRight)
+      .frame(height: height).clipShape(RoundedRectangle(cornerRadius: 26))
       .foregroundStyle(active ? Color.ink : .white).buttonStyle(.plain)
       .accessibilityHint(store.t("move"))
       .accessibilityAction(named: Text(store.t("up"))) { reorder(code, by: -1) }

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-swiftc ios/RateUmi/Exchange.swift ios/Tests/main.swift -o "$work/ios-test"
+swiftc ios/RateUmi/{AppLanguage,Exchange}.swift ios/Tests/main.swift -o "$work/ios-test"
 "$work/ios-test" > "$work/ios"
 
 # Require a result for every ordered pair of currencies over all three periods.

@@ -5,7 +5,6 @@
 "clear" = "清空记录";
 "cancel" = "取消";
 "settings" = "设置";
-"motion" = "动态效果";
 "places" = "结果小数位数";
 "language" = "语言";
 "rates" = "欧洲央行每日参考汇率";
@@ -28,3 +27,8 @@
 "move" = "长按拖动排序";
 "up" = "上移";
 "down" = "下移";
+"search" = "搜索语言";
+"noResults" = "未找到匹配的语言";
+"date" = "日期";
+"rate" = "汇率";
+"start" = "起始汇率";
