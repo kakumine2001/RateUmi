@@ -50,8 +50,11 @@ struct Trend: View {
           Text(detail ? "\(base) → \(target)" : quote(last)).bold().lineLimit(1).minimumScaleFactor(
             0.65)
           Spacer(minLength: 4)
-          Text("\(period)" + store.t("days") + String(format: "  %+.2f%%", change))
-            .font(.subheadline.bold()).foregroundStyle(change < 0 ? Color.red : .mint)
+          HStack(spacing: 6) {
+            Text("\(period)" + store.t("days"))
+            Text(String(format: "%+.2f%%", change)).environment(\.layoutDirection, .leftToRight)
+          }
+          .font(.subheadline.bold()).foregroundStyle(change < 0 ? Color.red : .mint)
           if !detail { Image(systemName: "chevron.forward").foregroundStyle(.secondary) }
         }
         if detail {
@@ -61,6 +64,7 @@ struct Trend: View {
             store.wallet.display(base, table: store.table) + " " + base + " → "
               + Money.format(store.wallet.amount * point.rate, store.wallet.places) + " " + target
           )
+          .environment(\.layoutDirection, .leftToRight)
           .foregroundStyle(.secondary)
         }
         Chart {
@@ -215,6 +219,7 @@ struct Panel: View {
             List {
               ForEach(store.wallet.records.indices, id: \.self) { index in
                 Text(store.wallet.records[index]).textSelection(.enabled).monospacedDigit()
+                  .environment(\.layoutDirection, .leftToRight)
               }
               Button(store.t("clear"), role: .destructive) { confirm = true }
             }.confirmationDialog(store.t("clear"), isPresented: $confirm) {
@@ -273,7 +278,8 @@ private struct LanguagePicker: View {
     return AppLanguage.supported.map { AppLanguage($0, in: locale) }
       .filter { $0.matches(query) }
       .sorted {
-        if $0.id == current || $1.id == current { return $0.id != $1.id && $0.id == current }
+        if $0.id == current { return $1.id != current }
+        if $1.id == current { return false }
         return $0.displayName.compare($1.displayName, locale: locale) == .orderedAscending
       }
   }

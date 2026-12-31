@@ -17,6 +17,8 @@ struct AppLanguage: Identifiable {
     let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
     return term.isEmpty || [nativeName, displayName, englishName, id].contains {
       $0.localizedStandardContains(term)
+        || $0.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],
+                    locale: Locale(identifier: "en")) != nil
     }
   }
 
