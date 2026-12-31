@@ -107,7 +107,8 @@ struct Trend: View {
         }
         Info(store: store)
       } else {
-        Text(last.id + " · " + store.t(store.status)).font(.caption).foregroundStyle(.secondary)
+        Text("Frankfurter · " + store.t("rates") + " · " + last.id)
+          .font(.caption).foregroundStyle(.secondary)
       }
     }.buttonStyle(.plain).monospacedDigit()
   }
@@ -151,18 +152,12 @@ struct Info: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 9) {
       Text(store.t("rates")).bold()
-      Text(store.table.latest.key + " · " + store.t(store.status) + " · Frankfurter")
+      Text(store.table.latest.key + " · " + store.t(store.rates.historyStatus) + " · Frankfurter")
       Text(store.t("note")).foregroundStyle(.secondary)
-      if store.failed { Text(store.t("failed")).foregroundStyle(Color.rateUmi) }
-      Button {
-        Task { await store.refresh(force: true) }
-      } label: {
-        if store.busy {
-          ProgressView()
-        } else {
-          Label(store.t("refresh"), systemImage: "arrow.clockwise").foregroundStyle(Color.rateUmi)
-        }
-      }.disabled(store.busy)
+      if store.rates.failed.contains(.history) {
+        Text(store.t("failed")).foregroundStyle(Color.rateUmi)
+      }
+      RefreshButton(store: store, feed: .history)
     }.font(.subheadline).padding(.vertical, 10)
   }
 }
@@ -197,6 +192,7 @@ struct Panel: View {
                 Text("English").tag("en")
               }.pickerStyle(.segmented)
             }
+            ConversionInfo(store: store)
             Info(store: store)
           }
         case .history:
@@ -205,11 +201,16 @@ struct Panel: View {
           } else {
             List {
               ForEach(store.wallet.records.indices, id: \.self) { index in
-                Text(store.wallet.records[index]).textSelection(.enabled).monospacedDigit()
+                VStack(alignment: .leading, spacing: 6) {
+                  Text(store.wallet.records[index]).textSelection(.enabled).monospacedDigit()
+                  if let references = store.wallet.recordRates, references.indices.contains(index) {
+                    RateCaption(store: store, reference: references[index])
+                  }
+                }
               }
               Button(store.t("clear"), role: .destructive) { confirm = true }
             }.confirmationDialog(store.t("clear"), isPresented: $confirm) {
-              Button(store.t("clear"), role: .destructive) { store.wallet.records.removeAll() }
+              Button(store.t("clear"), role: .destructive) { store.wallet.clearRecords() }
               Button(store.t("cancel"), role: .cancel) {}
             }
           }
@@ -217,7 +218,7 @@ struct Panel: View {
           List {
             if let replacing, store.wallet.cards.count > 1 {
               Button(store.t("remove") + " " + replacing, role: .destructive) {
-                store.wallet.remove(replacing, table: store.table)
+                store.wallet.remove(replacing, table: store.rates.current)
                 dismiss()
               }
             }

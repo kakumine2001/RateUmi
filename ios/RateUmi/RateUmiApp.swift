@@ -8,12 +8,9 @@ final class Store {
   var wallet: Wallet {
     didSet { UserDefaults.standard.set(try? JSONEncoder().encode(wallet), forKey: "wallet") }
   }
-  var table: Table
-  var status = "bundled"
-  var failed = false
-  var busy = false
-  private let cache = FileManager.default.urls(
-    for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "Rates.json")
+  let rates: RateBook
+  var table: Table { rates.history }
+  var active = false
   var locale: Locale { Locale(identifier: wallet.language) }
 
   init() {
@@ -23,8 +20,11 @@ final class Store {
       from: Data(contentsOf: bundle.url(forResource: "Currencies", withExtension: "json")!))
     currencies = list
     let codes = list.map(\.code)
-    table = try! Table(
+    let bundled = try! Table(
       Data(contentsOf: bundle.url(forResource: "Rates", withExtension: "json")!), codes: codes)
+    rates = RateBook(
+      history: bundled, codes: codes,
+      directory: FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0])
     if let data = UserDefaults.standard.data(forKey: "wallet"),
       let saved = try? JSONDecoder().decode(Wallet.self, from: data),
       saved.cards.contains(saved.base), Set(saved.cards).isSubset(of: codes),
@@ -36,19 +36,14 @@ final class Store {
     } else {
       wallet = Wallet(pair: Currency.pair(list))
     }
-    if let cached = try? Table(Data(contentsOf: cache), codes: codes),
-      cached.latest.key >= table.latest.key
-    {
-      table = cached
-      status = "cached"
-    }
   }
 
   func watchNetwork() {
     monitor.pathUpdateHandler = { [weak self] path in
       guard path.status == .satisfied else { return }
       Task { @MainActor in
-        if self?.failed == true { await self?.refresh() }
+        guard let self, self.active, !self.rates.failed.isEmpty else { return }
+        await self.rates.refresh()
       }
     }
     monitor.start(queue: DispatchQueue(label: "RateUmi.connectivity"))
@@ -60,37 +55,6 @@ final class Store {
       forKey: key, value: key, table: nil)
   }
   func currency(_ code: String) -> Currency { currencies.first { $0.code == code }! }
-
-  func refresh(force: Bool = false) async {
-    guard !busy else { return }
-    let defaults = UserDefaults.standard
-    if !force, status != "bundled",
-      let checked = defaults.object(forKey: "checked") as? Date,
-      (0..<3600).contains(Date().timeIntervalSince(checked))
-    {
-      return
-    }
-    busy = true
-    defer { busy = false }
-    do {
-      let start = Table.iso().string(from: Date().addingTimeInterval(-100 * 86400))
-      let url = URL(string: "https://api.frankfurter.dev/v1/\(start)..")!
-      let (data, response) = try await URLSession.shared.data(
-        for: URLRequest(url: url, timeoutInterval: 15))
-      guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-        throw URLError(.badServerResponse)
-      }
-      let next = try Table(data, codes: currencies.map(\.code))
-      guard next.latest.key >= table.latest.key else { throw URLError(.badServerResponse) }
-      try FileManager.default.createDirectory(
-        at: cache.deletingLastPathComponent(), withIntermediateDirectories: true)
-      try data.write(to: cache, options: .atomic)
-      table = next
-      defaults.set(Date(), forKey: "checked")
-      status = "synced"
-      failed = false
-    } catch { failed = true }
-  }
 }
 
 @main
@@ -109,7 +73,18 @@ struct RateUmiApp: App {
             monitoring = true
             store.watchNetwork()
           }
-          if scene == .active { await store.refresh() }
+          store.active = scene == .active
+          while store.active && !Task.isCancelled {
+            await store.rates.refresh()
+            do {
+              try await Task.sleep(for: .seconds(store.rates.nextCheckInterval))
+            } catch { return }
+          }
+        }
+        .task(id: store.rates.delayed?.expiry) {
+          guard let expiry = store.rates.delayed?.expiry else { return }
+          try? await Task.sleep(for: .seconds(max(0, expiry.timeIntervalSinceNow)))
+          if !Task.isCancelled { store.rates.expire() }
         }
     }
   }
@@ -157,6 +132,8 @@ struct Home: View {
           headerButton(.history, "clock.arrow.circlepath")
           headerButton(.settings, "slider.horizontal.3")
         }.padding(.horizontal, 18).padding(.vertical, 10)
+        ConversionInfo(store: store)
+          .padding(.horizontal, 18).padding(.bottom, 6)
         ScrollViewReader { proxy in
           List {
             ForEach(store.wallet.cards, id: \.self) { code in
@@ -203,9 +180,9 @@ struct Home: View {
       .onChange(of: focus) { _, code in
         if code != editing { finish(clearFocus: false) }
         if let code {
-          store.wallet.activate(code, table: store.table)
+          store.wallet.activate(code, table: store.rates.current)
           editing = code
-          draft = store.wallet.display(code, table: store.table).replacingOccurrences(
+          draft = store.wallet.display(code, table: store.rates.current).replacingOccurrences(
             of: ",", with: "")
           DispatchQueue.main.async {
             UIApplication.shared.sendAction(
@@ -236,7 +213,7 @@ struct Home: View {
   }
 
   func finish(clearFocus: Bool = true) {
-    if dirty { store.wallet.record(store.table) }
+    if dirty { store.wallet.record(store.rates.current) }
     dirty = false
     editing = nil
     if clearFocus { focus = nil }
@@ -255,7 +232,7 @@ struct Home: View {
   func card(_ code: String) -> some View {
     let currency = store.currency(code)
     let active = code == store.wallet.base
-    let value = store.wallet.display(code, table: store.table)
+    let value = store.wallet.display(code, table: store.rates.current)
     let height: CGFloat = store.wallet.cards.count > 2 ? 148 : 176
     return ZStack(alignment: .trailing) {
       Rectangle().fill(
@@ -267,7 +244,7 @@ struct Home: View {
       )
       .onTapGesture {
         finish()
-        store.wallet.activate(code, table: store.table)
+        store.wallet.activate(code, table: store.rates.current)
       }
       .accessibilityLabel(code).accessibilityAddTraits(.isButton)
       Landmark(code: code, active: active, moving: store.wallet.motion && !reduced)
@@ -290,7 +267,7 @@ struct Home: View {
           if store.wallet.cards.count > 1 {
             Button {
               finish()
-              store.wallet.remove(code, table: store.table)
+              store.wallet.remove(code, table: store.rates.current)
             } label: {
               icon("trash")
             }.accessibilityLabel(store.t("remove") + " " + code)
@@ -308,7 +285,7 @@ struct Home: View {
           Text(currency.symbol).font(.system(size: 32, weight: .medium)).opacity(0.7)
             .onTapGesture {
               finish()
-              store.wallet.activate(code, table: store.table)
+              store.wallet.activate(code, table: store.rates.current)
             }
           TextField(
             "0",
