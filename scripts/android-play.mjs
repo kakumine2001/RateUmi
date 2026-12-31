@@ -76,16 +76,22 @@ async function publish() {
   try {
     const { releases = [] } = await request('GET', track);
     for (const release of releases) {
-      if (release.versionCodes.some(code => Number(code) > Number(version))) {
+      const codes = (release.versionCodes ?? []).map(String);
+      if (codes.some(code => Number(code) > Number(version))) {
         throw Error('A newer internal build exists. Use a higher versionCode.');
       }
-      if (release.versionCodes.includes(version) && [status, 'completed'].includes(release.status)) {
+      if (codes.includes(version) && [status, 'completed'].includes(release.status)) {
         console.log('Already on the internal track: ' + version + ' (' + release.status + ').');
         if (release.status === 'completed') await verifyRelease(version);
         return;
       }
     }
 
+    // A track update replaces the release list. Never overwrite a pending edit or
+    // replace a live version with a draft.
+    if (releases.some(r => r.status !== 'completed') || (status === 'draft' && releases.length)) {
+      throw Error('Resolve the existing Play release in Console before changing this track.');
+    }
     // The first rollout belongs in Play Console. Automate subsequent internal updates only.
     if (status === 'completed' && !releases.some(r => r.status === 'completed')) {
       throw Error('Complete the first internal release in Play Console or set PLAY_DRAFT=true.');

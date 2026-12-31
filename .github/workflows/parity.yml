@@ -24,8 +24,6 @@ jobs:
           persist-credentials: false
       - name: Check affected paths
         id: changes
-        env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           bash scripts/check-changes.sh .github/workflows/parity.yml ios/Tests ios/RateUmi/Exchange.swift 'ios/RateUmi/*.json' \
             android/tests android/app/src/main/assets android/app/src/main/java/dev/kakumine/rateumi/Exchange.java

@@ -24,8 +24,6 @@ jobs:
           persist-credentials: false
       - name: Check affected paths
         id: changes
-        env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           bash scripts/check-changes.sh '.github/workflows/android-*.yml' 'scripts/android-*' scripts/prepare-android.py android
       - name: Check the android release helper

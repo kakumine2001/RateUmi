@@ -57,8 +57,8 @@ async function allocate() {
   if (!groups.some(g => g.id === group && g.attributes.isInternalGroup === true)) {
     throw Error('The target must be a RateUmi internal TestFlight group');
   }
-  if (groups.some(g => g.id !== group && g.attributes.hasAccessToAllBuilds)) {
-    throw Error('Another TestFlight group has automatic access. Check the intended audience.');
+  if (groups.some(g => g.attributes.hasAccessToAllBuilds)) {
+    throw Error('Use explicit group assignment. Check TestFlight automatic distribution settings.');
   }
   // Include processing uploads and builds that outlive upload records.
   const uploads = await list('apps/' + app + '/buildUploads?limit=200');

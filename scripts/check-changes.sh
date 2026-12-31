@@ -5,7 +5,7 @@ set -euo pipefail
 run=true
 if [[ ${GITHUB_EVENT_NAME:?} == pull_request ]]; then
   # The PR checkout is GitHub's test merge. Fetching depth 2 includes its base.
-  if git diff --no-renames --quiet "${PR_BASE:?}" HEAD -- .gitattributes 'scripts/check-*' "$@"; then
+  if git diff --no-renames --quiet HEAD^1 HEAD -- .gitattributes 'scripts/check-*' "$@"; then
     run=false
     echo "No relevant changes. Skipping compilation and tests." >> "$GITHUB_STEP_SUMMARY"
   else

@@ -59,6 +59,6 @@ diff -u "$work/ios" "$work/android"
 
 发布凭据只放在允许 main 部署的 GitHub 环境中。PR 不读取签名材料。工作流不会把签名安装包作为公开附件。
 
-- **ios-internal** 使用 APPLE_TEAM_ID、APPSTORE_API_KEY_ID、APPSTORE_API_ISSUER_ID、APPSTORE_API_KEY_P8_B64 四个密钥，以及 ASC_APP_ID 和 ASC_INTERNAL_GROUP_ID 两个变量。只分发到指定的内部组。当前仅使用系统 HTTPS，如新增加密实现需重新评估出口合规声明。
-- **android-internal** 使用 ANDROID_KEYSTORE_BASE64、ANDROID_KEYSTORE_PASSWORD、ANDROID_KEY_ALIAS、ANDROID_KEY_PASSWORD 和 GOOGLE_PLAY_SERVICE_ACCOUNT_JSON。首次在 Play Console 完成内测发布后，设置 PLAY_INTERNAL_ENABLED=true 和 PLAY_DRAFT=false。关闭上传仍会构建并验证 APK 和 AAB。PLAY_DRAFT=true 时只准备草稿。
+- **ios-internal** 使用 APPLE_TEAM_ID、APPSTORE_API_KEY_ID、APPSTORE_API_ISSUER_ID、APPSTORE_API_KEY_P8_B64 四个密钥，以及 ASC_APP_ID 和 ASC_INTERNAL_GROUP_ID 两个变量。只分发到指定的内部组。各组必须关闭自动分发。当前仅使用系统 HTTPS，如新增加密实现需重新评估出口合规声明。
+- **android-internal** 使用 ANDROID_KEYSTORE_BASE64、ANDROID_KEYSTORE_PASSWORD、ANDROID_KEY_ALIAS、ANDROID_KEY_PASSWORD 和 GOOGLE_PLAY_SERVICE_ACCOUNT_JSON。首次在 Play Console 完成内测发布后，设置 PLAY_INTERNAL_ENABLED=true 和 PLAY_DRAFT=false。关闭上传仍会构建并验证 APK 和 AAB。PLAY_DRAFT=true 仅允许在空轨道准备首份草稿。已有草稿或待处理的发布时停下，避免覆盖。
 - 合并前的自审、交叉审查、界面确认与清理规则见 [AGENTS.md](AGENTS.md)。正式上架另行处理。

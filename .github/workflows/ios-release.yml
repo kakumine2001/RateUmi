@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !github.event.deleted && !github.event.forced
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
