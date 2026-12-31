@@ -62,23 +62,24 @@ struct Trend: View {
         Chart {
           ForEach(points) { p in
             AreaMark(
-              x: .value("Date", p.date), yStart: .value("Min", floor), yEnd: .value("Rate", p.value)
+              x: .value(store.t("date"), p.date), yStart: .value(store.t("low"), floor), yEnd: .value(store.t("rate"), p.value)
             )
             .foregroundStyle(
               LinearGradient(
                 colors: [.rateUmi.opacity(0.32), .clear], startPoint: .top, endPoint: .bottom))
-            LineMark(x: .value("Date", p.date), y: .value("Rate", p.value))
+            LineMark(x: .value(store.t("date"), p.date), y: .value(store.t("rate"), p.value))
               .foregroundStyle(Color.rateUmi).lineStyle(StrokeStyle(lineWidth: 2.4, lineJoin: .round))
           }
-          RuleMark(y: .value("Start", first.value)).foregroundStyle(.white.opacity(0.25))
+          RuleMark(y: .value(store.t("start"), first.value)).foregroundStyle(.white.opacity(0.25))
             .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 5]))
           if detail {
-            RuleMark(x: .value("Day", point.date)).foregroundStyle(.secondary)
+            RuleMark(x: .value(store.t("date"), point.date)).foregroundStyle(.secondary)
               .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
           }
-          PointMark(x: .value("Date", point.date), y: .value("Rate", point.value))
+          PointMark(x: .value(store.t("date"), point.date), y: .value(store.t("rate"), point.value))
             .foregroundStyle(Color.rateUmi).symbolSize(70)
         }
+        .environment(\.layoutDirection, .leftToRight)
         .chartYScale(domain: floor...(high.value + pad))
         .chartXAxis(.hidden).chartYAxis(.hidden)
         .chartXSelection(
@@ -90,7 +91,7 @@ struct Trend: View {
           Text(date(first))
           Spacer()
           Text(date(last))
-        }.font(.caption).foregroundStyle(.secondary)
+        }.font(.caption).foregroundStyle(.secondary).environment(\.layoutDirection, .leftToRight)
       }
       .contentShape(Rectangle())
       .onTapGesture { if !detail { open() } }
@@ -188,14 +189,18 @@ struct Panel: View {
               Picker(store.t("places"), selection: $store.wallet.places) {
                 ForEach([0, 2, 4, 6], id: \.self) { Text(String($0)).tag($0) }
               }.pickerStyle(.segmented)
-              Toggle(store.t("motion"), isOn: $store.wallet.motion)
             }
-            Section(store.t("language")) {
-              Picker(store.t("language"), selection: $store.wallet.language) {
-                Text("中文").tag("zh")
-                Text("日本語").tag("ja")
-                Text("English").tag("en")
-              }.pickerStyle(.segmented)
+            Section {
+              NavigationLink {
+                LanguagePicker(store: store)
+              } label: {
+                LabeledContent {
+                  Text(AppLanguage(store.wallet.language, in: store.locale).nativeName)
+                } label: {
+                  Label(store.t("language"), systemImage: "globe")
+                }
+              }
+              .accessibilityIdentifier("languagePicker")
             }
             Info(store: store)
           }
@@ -234,7 +239,7 @@ struct Panel: View {
                   Text(c.flag).font(.title)
                   Text(c.code).bold()
                   Text(
-                    store.wallet.language == "zh"
+                    store.wallet.language == "zh-Hans"
                       ? c.zh : store.locale.localizedString(forCurrencyCode: c.code) ?? c.code
                   )
                   .foregroundStyle(.secondary)
@@ -250,5 +255,60 @@ struct Panel: View {
       }.navigationTitle(store.t(page.rawValue))
         .toolbar { Button(store.t("done")) { dismiss() } }
     }
+  }
+}
+
+private struct LanguagePicker: View {
+  let store: Store
+  @Environment(\.dismiss) private var dismiss
+  @State private var query = ""
+
+  private var languages: [AppLanguage] {
+    let locale = store.locale
+    let current = store.wallet.language
+    return AppLanguage.supported.map { AppLanguage($0, in: locale) }
+      .filter { $0.matches(query) }
+      .sorted {
+        if $0.id == current || $1.id == current { return $0.id != $1.id && $0.id == current }
+        return $0.displayName.compare($1.displayName, locale: locale) == .orderedAscending
+      }
+  }
+
+  var body: some View {
+    let results = languages
+    List(results) { language in
+      let selected = language.id == store.wallet.language
+      Button {
+        store.wallet.language = language.id
+        dismiss()
+      } label: {
+        HStack {
+          VStack(alignment: .leading, spacing: 3) {
+            Text(language.nativeName).foregroundStyle(.primary)
+            if language.nativeName != language.displayName {
+              Text(language.displayName).font(.subheadline).foregroundStyle(.secondary)
+            }
+          }
+          Spacer()
+          if selected {
+            Image(systemName: "checkmark").foregroundStyle(Color.rateUmi).accessibilityHidden(true)
+          }
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+      }
+      .buttonStyle(.plain)
+      .accessibilityAddTraits(selected ? .isSelected : [])
+      .accessibilityIdentifier("language-" + language.id)
+    }
+    .overlay {
+      if results.isEmpty {
+        ContentUnavailableView(store.t("noResults"), systemImage: "magnifyingglass")
+      }
+    }
+    .navigationTitle(store.t("language"))
+    .navigationBarTitleDisplayMode(.inline)
+    .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                prompt: Text(store.t("search")))
   }
 }

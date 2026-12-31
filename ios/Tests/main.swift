@@ -58,3 +58,39 @@ if CommandLine.arguments.count > 1 {
     Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])), codes: codes)
   precondition(live.days.count >= 20)
 }
+
+// Keep every language selectable offline, with the same UI and VoiceOver strings.
+let folders = try FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
+  .filter { $0.pathExtension == "lproj" }
+let supported = folders.map { $0.deletingPathExtension().lastPathComponent }
+func strings(in folder: URL) throws -> [String: String] {
+  let data = try Data(contentsOf: folder.appendingPathComponent("Localizable.strings"))
+  return try PropertyListSerialization.propertyList(from: data, format: nil) as! [String: String]
+}
+let english = try strings(in: root.appendingPathComponent("en.lproj"))
+precondition(supported.count == 42 && english["motion"] == nil)
+for folder in folders {
+  let translations = try strings(in: folder)
+  precondition(translations.keys == english.keys, folder.lastPathComponent)
+  precondition(translations.values.allSatisfy { !$0.trimmingCharacters(in: .whitespaces).isEmpty })
+}
+let french = AppLanguage("fr", in: Locale(identifier: "ja"))
+precondition(french.matches(" FRANCAIS ") && french.matches("フランス") && french.matches("French"))
+precondition(!french.matches("Japanese"))
+precondition(AppLanguage.resolve(nil, supported: supported, preferred: ["de"]) == "de")
+precondition(AppLanguage.resolve("ja", supported: supported, preferred: ["de"]) == "ja")
+precondition(AppLanguage.resolve("xx", supported: supported, preferred: ["xx"]) == "en")
+precondition(AppLanguage.resolve(nil, supported: supported, preferred: ["zh-Hant"]) == "zh-Hant")
+var legacy = try JSONSerialization.jsonObject(with: JSONEncoder().encode(wallet)) as! [String: Any]
+legacy["language"] = "zh"
+legacy["motion"] = false
+var upgraded = try JSONDecoder().decode(Wallet.self, from: JSONSerialization.data(withJSONObject: legacy))
+upgraded.language = AppLanguage.resolve(upgraded.language, supported: supported)
+precondition(upgraded.language == "zh-Hans" && upgraded.records == wallet.records)
+upgraded.language = "ar"
+let saved = try JSONEncoder().encode(upgraded)
+let reopened = try JSONDecoder().decode(Wallet.self, from: saved)
+precondition(reopened.language == "ar" && reopened.cards == wallet.cards)
+precondition(Money.clean("١٬٢٣٤٫٥٦") == "1234.56")
+precondition(Money.clean("۱۲۳٫۴") == "123.4")
+precondition(Money.clean("১২৩.৪") == "123.4")
