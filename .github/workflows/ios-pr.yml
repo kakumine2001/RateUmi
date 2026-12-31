@@ -3,6 +3,7 @@ name: iOS PR
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   check:
     name: iOS PR
-    runs-on: xcode-27
+    runs-on: ${{ (github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ios-mac-checks')) && 'xcode-27' || 'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,11 +30,14 @@ jobs:
       - name: Check the ios release helper
         if: steps.changes.outputs.run != 'false'
         run: node --check scripts/ios-testflight.mjs
-      - name: Build the iOS simulator app and test conversion logic
+      - name: Test conversion logic
         if: steps.changes.outputs.run != 'false'
+        run: |
+          bash scripts/check-exchange.sh
+      - name: Build with Xcode on request
+        if: runner.os == 'macOS'
         run: |
           xcodebuild -version
           [[ "$(xcrun --sdk iphonesimulator --show-sdk-version)" == 27.* ]]
-          bash scripts/check-exchange.sh
           xcodebuild -quiet -project ios/RateUmi.xcodeproj -scheme RateUmi \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

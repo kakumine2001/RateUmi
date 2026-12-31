@@ -11,7 +11,9 @@ RateUmi 是一款原生 iOS 汇率换算器，支持 iOS 17 及以上版本。[i
 
 ## 构建
 
-用 Xcode 27 或更高版本打开 `ios/RateUmi.xcodeproj`，选择 RateUmi 和 iPhone 模拟器运行。真机安装时在 Signing & Capabilities 选择开发团队，按需修改应用标识。
+在 dev-01 上运行 `bash scripts/check-ios.sh`，用 x86Sim 编译模拟器应用并运行换算测试。用 `x86sim device list` 查看设备，在独立的 iPhone 模拟器上验证交互和截图。构建产物放在仓库外。
+
+在 Mac 上用 Xcode 27 或更高版本打开 `ios/RateUmi.xcodeproj`，选择 RateUmi 和 iPhone 模拟器运行。真机安装时在 Signing & Capabilities 选择开发团队，按需修改应用标识。
 
 ```sh
 xcodebuild -project ios/RateUmi.xcodeproj -scheme RateUmi -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
@@ -27,7 +29,7 @@ bash scripts/check-exchange.sh
 
 ## 自动检查与内部测试
 
-合并到主分支前需通过 iOS PR 检查。工作流按改动范围选择编译和测试。纯文档改动只做范围判断。可在 Actions 手动运行全量检查。
+合并到主分支前需通过 iOS PR 检查。常规 PR 使用 Linux，按改动范围检查发布脚本和运行 Swift 测试。需要在 Mac 上编译时，添加 `ios-mac-checks` 标签或手动运行 iOS PR。TestFlight 仍由 Mac 构建并签名。
 
 合入新增的 `ios/testflight/*.md` 时，工作流会将文件内容用作英文测试说明并分发内测版。修改已有文件不触发分发。手动重试时，在主分支运行 iOS TestFlight，工作流会根据 Apple 的上传和构建记录分配下一个构建号。
 
