@@ -98,3 +98,11 @@ precondition(Money.clean("১,২৩,৪৫৬") == "123456")
 precondition(Money.clean("१२,३४,५६७") == "1234567")
 precondition(Money.clean("١٢٣،٤٥") == "123.45")
 precondition(Money.clean("1,23") == "1.23")
+let pasted = Money.clean("٠،٠٠١")
+let typed = "٠،٠٠١".reduce("") { Money.clean($0 + String($1)) }
+precondition(pasted == "0.001" && typed == pasted && Money.clean("0,001") == pasted)
+var fractional = Wallet(pair: ["USD", "EUR"])
+fractional.amount = Decimal(string: pasted)!
+fractional.record(table)
+let persisted = try JSONDecoder().decode(Wallet.self, from: JSONEncoder().encode(fractional))
+precondition(persisted.records.first?.hasPrefix("0.001 USD") == true)

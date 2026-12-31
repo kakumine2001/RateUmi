@@ -38,6 +38,7 @@ jobs:
           xcodebuild -quiet -project ios/RateUmi.xcodeproj -scheme RateUmi \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
       - name: Test the picker and capture screens
+        if: steps.changes.outputs.run != 'false'
         run: |
           set -euo pipefail
           app=$(find ~/Library/Developer/Xcode/DerivedData -path '*/Debug-iphonesimulator/RateUmi.app' -type d | head -1)
@@ -98,7 +99,8 @@ jobs:
               snap("Traditional")
               tap("languagePicker")
               search("zzzzzz")
-              XCTAssertTrue(app.staticTexts["找不到符合的語言"].exists || app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'language-'")).count == 0)
+              XCTAssertTrue(app.staticTexts["找不到符合的語言"].waitForExistence(timeout: 5))
+              XCTAssertEqual(choices.count, 0)
               snap("Empty")
             }
           }

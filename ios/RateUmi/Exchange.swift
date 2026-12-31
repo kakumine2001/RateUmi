@@ -77,15 +77,15 @@ enum Money {
     for scalar in text.precomposedStringWithCompatibilityMapping.unicodeScalars {
       if scalar.properties.numericType == .decimal, let digit = scalar.properties.numericValue {
         s += String(Int(digit))
-      } else if scalar == "." || scalar == "٫" {
+      } else if scalar == "." || scalar == "٫" || scalar == "،" {
         s += "."
-      } else if scalar == "," || scalar == "،" {
+      } else if scalar == "," {
         s += ","
       }
     }
     if let comma = s.lastIndex(of: ","), let dot = s.lastIndex(of: ".") {
       s.removeAll { $0 == (comma < dot ? "," : ".") }
-    } else if s.range(
+    } else if !s.hasPrefix("0"), s.range(
       of: #"^([0-9]{1,3}(,[0-9]{3})+|[0-9]{1,2}(,[0-9]{2})+,[0-9]{3})$"#,
       options: .regularExpression) != nil
     {
