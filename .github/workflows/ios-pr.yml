@@ -1,0 +1,39 @@
+name: iOS PR
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: iOS PR
+    runs-on: xcode-27
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check affected paths
+        id: changes
+        run: |
+          bash scripts/check-changes.sh '.github/workflows/ios-*.yml' 'scripts/ios-*' ios
+      - name: Check the ios release helper
+        if: steps.changes.outputs.run != 'false'
+        run: node --check scripts/ios-testflight.mjs
+      - name: Build the iOS simulator app and test conversion logic
+        if: steps.changes.outputs.run != 'false'
+        run: |
+          xcodebuild -version
+          [[ "$(xcrun --sdk iphonesimulator --show-sdk-version)" == 27.* ]]
+          bash scripts/check-exchange.sh ios
+          xcodebuild -quiet -project ios/RateUmi.xcodeproj -scheme RateUmi \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

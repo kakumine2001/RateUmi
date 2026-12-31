@@ -1,0 +1,150 @@
+name: iOS TestFlight
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/testflight/*.md']
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What to Test (English)
+        type: string
+        required: true
+        default: 'Check currency conversion, rate charts and offline access.'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      notes: ${{ steps.notes.outputs.notes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: notes
+        name: Detect newly added release notes
+        env:
+          BEFORE: ${{ github.event.before }}
+          MANUAL_NOTES: ${{ inputs.notes }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, os, re, subprocess
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              notes = os.environ["MANUAL_NOTES"].strip()
+          else:
+              changes = subprocess.check_output([
+                  "git", "diff", "--find-renames", "--diff-filter=A", "--name-only",
+                  "-z", os.environ["BEFORE"], "HEAD"
+              ]).decode().split("\0")
+              files = [Path(p) for p in changes if re.fullmatch(r"ios/testflight/[^/]+\.md", p)]
+              if not files:
+                  print("No new TestFlight notes. Skipping upload.")
+                  raise SystemExit()
+              if any(p.is_symlink() or not p.is_file() for p in files):
+                  raise SystemExit("Expected regular TestFlight notes files")
+              notes = "\n\n".join(p.read_text().strip() for p in files)
+          if not 1 <= len(notes) <= 4000:
+              raise SystemExit("What to Test must contain 1–4000 characters")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("notes=" + base64.b64encode(notes.encode()).decode(), file=out)
+          PY
+
+  release:
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.notes != ''
+    environment: ios-internal
+    concurrency:
+      group: ios-internal
+      queue: max
+    runs-on: xcode-27
+    timeout-minutes: 50
+    env:
+      ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+      ASC_INTERNAL_GROUP_ID: ${{ vars.ASC_INTERNAL_GROUP_ID }}
+      NOTES_B64: ${{ needs.plan.outputs.notes }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # An explicit SHA keeps origin/main at the live branch tip even on a rerun.
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Reject superseded releases after acquiring the queue slot
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if ! git diff --quiet HEAD origin/main -- ios scripts/ios-testflight.mjs .github/workflows/ios-release.yml; then
+            echo "::error::Newer iOS changes are on main. Dispatch from current main instead."
+            exit 1
+          fi
+      - name: Check Xcode, SDK and exchange calculations
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -version | grep -E '^Xcode 27([.]|$)'
+          xcrun --sdk iphoneos --show-sdk-version | grep -E '^27([.]|$)'
+          swiftc ios/RateUmi/Exchange.swift ios/Tests/main.swift -o "$RUNNER_TEMP/test"
+          "$RUNNER_TEMP/test" > /dev/null
+
+      - name: Verify app and internal group, then allocate the next build number
+        env: &apple
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          APPSTORE_API_KEY_P8_B64: ${{ secrets.APPSTORE_API_KEY_P8_B64 }}
+        run: node scripts/ios-testflight.mjs next
+
+      - name: Archive RateUmi
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet archive -project ios/RateUmi.xcodeproj -scheme RateUmi \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/RateUmi.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGNING_ALLOWED=NO
+          info="$RUNNER_TEMP/RateUmi.xcarchive/Products/Applications/RateUmi.app/Info.plist"
+          [[ "$(plutil -extract CFBundleIdentifier raw "$info")" == dev.kakumine.rateumi ]]
+          [[ "$(plutil -extract CFBundleVersion raw "$info")" == "$BUILD_NUMBER" ]]
+          [[ "$(plutil -extract DTSDKName raw "$info")" == iphoneos27.* ]]
+          version="$(plutil -extract CFBundleShortVersionString raw "$info")"
+          [[ "$version" =~ ^[0-9]+([.][0-9]+){0,2}$ ]]
+          echo "APP_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Sign with Apple and upload to App Store Connect
+        env: *apple
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d "$RUNNER_TEMP/ios.XXXXXX")"
+          trap 'rm -rf -- "$tmp"' EXIT
+          key="$tmp/AuthKey_${APPSTORE_API_KEY_ID}.p8"
+          printf '%s' "$APPSTORE_API_KEY_P8_B64" | base64 -D > "$key"
+          unset APPSTORE_API_KEY_P8_B64
+          opts="$tmp/ExportOptions.plist"
+          plutil -create xml1 "$opts"
+          plutil -insert method -string app-store-connect "$opts"
+          plutil -insert signingStyle -string automatic "$opts"
+          plutil -insert teamID -string "$APPLE_TEAM_ID" "$opts"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$opts"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/RateUmi.xcarchive" \
+            -exportPath "$tmp/export" -exportOptionsPlist "$opts" \
+            -allowProvisioningUpdates -authenticationKeyPath "$key" \
+            -authenticationKeyID "$APPSTORE_API_KEY_ID" \
+            -authenticationKeyIssuerID "$APPSTORE_API_ISSUER_ID"
+          API_PRIVATE_KEYS_DIR="$tmp" xcrun altool --upload-app --type ios \
+            --file "$tmp/export/RateUmi.ipa" --apiKey "$APPSTORE_API_KEY_ID" \
+            --apiIssuer "$APPSTORE_API_ISSUER_ID"
+
+      - name: Wait for validation, set What to Test and verify internal distribution
+        env: *apple
+        run: node scripts/ios-testflight.mjs distribute
