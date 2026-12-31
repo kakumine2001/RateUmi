@@ -12,5 +12,7 @@ build/
 *.p12
 *.pem
 *.key
+*.jks
+*.keystore
 *service-account*.json
 __pycache__/
