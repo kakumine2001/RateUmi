@@ -15,6 +15,9 @@ final class Store {
   private let cache = FileManager.default.urls(
     for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "Rates.json")
   var locale: Locale { Locale(identifier: wallet.language) }
+  var direction: LayoutDirection {
+    locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
+  }
 
   init() {
     let bundle = Bundle.main
@@ -104,8 +107,7 @@ struct RateUmiApp: App {
       Home(store: store)
         .preferredColorScheme(.dark)
         .environment(\.locale, store.locale)
-        .environment(\.layoutDirection, store.locale.language.characterDirection == .rightToLeft
-          ? .rightToLeft : .leftToRight)
+        .environment(\.layoutDirection, store.direction)
         .tint(.rateUmi)
         .task(id: scene) {
           if !monitoring {
@@ -235,6 +237,9 @@ struct Home: View {
     }
     .sheet(item: $page) { item in
       Panel(store: store, page: item, replacing: replacing)
+        .id(store.direction)
+        .environment(\.locale, store.locale)
+        .environment(\.layoutDirection, store.direction)
     }
   }
 

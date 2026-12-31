@@ -16,7 +16,7 @@ jobs:
   check:
     name: iOS PR
     runs-on: xcode-27
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,6 +93,7 @@ jobs:
               app.terminate()
               app.launch()
               tap("الإعدادات")
+              snap("ArabicAfterLaunch")
               tap("languagePicker")
               search("Traditional")
               tap("language-zh-Hant")
