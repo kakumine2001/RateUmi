@@ -57,7 +57,10 @@ async function allocate() {
   if (!groups.some(g => g.id === group && g.attributes.isInternalGroup === true)) {
     throw Error('The target must be a RateUmi internal TestFlight group');
   }
-  // Uploads include builds still processing. Older releases can outlive their upload records.
+  if (groups.some(g => g.id !== group && g.attributes.hasAccessToAllBuilds)) {
+    throw Error('Another TestFlight group has automatic access. Check the intended audience.');
+  }
+  // Include processing uploads and builds that outlive upload records.
   const uploads = await list('apps/' + app + '/buildUploads?limit=200');
   const builds = await list('builds?filter[app]=' + app + '&limit=200');
   const values = [...uploads.map(u => u.attributes.cfBundleVersion), ...builds.map(b => b.attributes.version)];

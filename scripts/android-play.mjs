@@ -42,9 +42,27 @@ async function request(method, path, data) {
   return method === 'DELETE' ? null : response.json();
 }
 
+async function verifyRelease(version) {
+  const path = '/androidpublisher/v3/applications/dev.kakumine.rateumi/tracks/internal/releases';
+  for (let attempt = 0; attempt < 18; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, 10000));
+    const { releases = [] } = await request('GET', path);
+    const release = releases.find(r => r.track === 'internal' &&
+      r.activeArtifacts?.some(a => String(a.versionCode) === version));
+    if (!release) continue;
+    const state = release.releaseLifecycleState;
+    console.log('Internal version ' + version + ': ' + state);
+    if (state === 'RELEASE_LIFECYCLE_STATE_PUBLISHED') return;
+    if (state === 'RELEASE_LIFECYCLE_STATE_NOT_APPROVED') break;
+  }
+  throw Error('Play has not confirmed internal availability. Inspect the track before retrying.');
+}
+
 async function publish() {
   const version = process.env.VERSION_CODE;
-  const status = process.env.PLAY_DRAFT === 'true' ? 'draft' : 'completed';
+  const draft = process.env.PLAY_DRAFT?.trim().toLowerCase();
+  if (!['true', 'false'].includes(draft)) throw Error('Set PLAY_DRAFT to true or false');
+  const status = draft === 'true' ? 'draft' : 'completed';
   const note = await readFile('android/test-notes.txt', 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error;
     return '';
@@ -63,6 +81,7 @@ async function publish() {
       }
       if (release.versionCodes.includes(version) && [status, 'completed'].includes(release.status)) {
         console.log('Already on the internal track: ' + version + ' (' + release.status + ').');
+        if (release.status === 'completed') await verifyRelease(version);
         return;
       }
     }
@@ -90,6 +109,7 @@ async function publish() {
     // Never cancel an existing review or retry a rejected edit automatically.
     await request('POST', edit + ':commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW');
     committed = true;
+    if (status === 'completed') await verifyRelease(version);
     console.log('Committed internal version ' + version + ' (' + status + ').');
   } finally {
     if (!committed) await request('DELETE', edit).catch(() => console.warn('Unused edit will expire.'));

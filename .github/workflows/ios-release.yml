@@ -76,6 +76,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Reject superseded releases after acquiring the queue slot
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          if ! git diff --quiet HEAD origin/main -- ios scripts/ios-testflight.mjs .github/workflows/ios-release.yml; then
+            echo "::error::Newer iOS changes are on main. Dispatch from current main instead."
+            exit 1
+          fi
       - name: Check Xcode, SDK and exchange calculations
         run: |
           set -euo pipefail
