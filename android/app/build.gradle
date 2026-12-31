@@ -2,10 +2,10 @@ plugins {
     id 'com.android.application' version '8.9.2'
 }
 android {
-    namespace 'dev.kakumine.flux'
+    namespace 'dev.kakumine.kaenami'
     compileSdk 35
     defaultConfig {
-        applicationId 'dev.kakumine.flux'
+        applicationId 'dev.kakumine.kaenami'
         minSdk 28
         targetSdk 35
         versionCode 1

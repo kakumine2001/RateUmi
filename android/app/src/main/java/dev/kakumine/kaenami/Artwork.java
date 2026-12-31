@@ -1,6 +1,6 @@
-package dev.kakumine.flux;
+package dev.kakumine.kaenami;
 
-import static dev.kakumine.flux.MainActivity.*;
+import static dev.kakumine.kaenami.MainActivity.*;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

@@ -1,4 +1,4 @@
-package dev.kakumine.flux;
+package dev.kakumine.kaenami;
 
 import static android.view.ViewGroup.LayoutParams.*;
 
@@ -58,7 +58,7 @@ public final class MainActivity extends Activity {
   @Override
   public void onCreate(Bundle state) {
     super.onCreate(state);
-    prefs = getSharedPreferences("Flux", MODE_PRIVATE);
+    prefs = getSharedPreferences("Kaenami", MODE_PRIVATE);
     cache = new File(getFilesDir(), "Rates.json");
     try {
       wallet =
@@ -295,8 +295,10 @@ public final class MainActivity extends Activity {
           }
         };
     header.addView(logo, dp(36), dp(30));
-    TextView title = text("Flux", 31, WHITE, true);
+    TextView title = text("Kaenami", 31, WHITE, true);
     title.setLetterSpacing(-0.035f);
+    title.setMaxLines(1);
+    title.setAutoSizeTextTypeUniformWithConfiguration(15, 31, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
     pad(title, 10, 0);
     fill(header, title, W);
     header.addView(icon(R.drawable.history, R.string.history, this::history));
