@@ -1,0 +1,30 @@
+name: RateUmi iOS archive
+on:
+  push:
+    branches: [build/rateumi-asc-1]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test conversion logic
+        run: |
+          swiftc ios/RateUmi/Exchange.swift ios/Tests/main.swift -o "$RUNNER_TEMP/tests"
+          "$RUNNER_TEMP/tests" > "$RUNNER_TEMP/results"
+      - name: Archive for offline signing
+        run: |
+          xcodebuild -version
+          xcodebuild -quiet -project ios/RateUmi.xcodeproj -scheme RateUmi -configuration Release -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/RateUmi.xcarchive" CODE_SIGNING_ALLOWED=NO archive
+          mkdir Payload
+          ditto "$RUNNER_TEMP/RateUmi.xcarchive/Products/Applications/RateUmi.app" Payload/RateUmi.app
+          ditto -c -k --keepParent Payload unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RateUmi-unsigned
+          path: unsigned.ipa
+          retention-days: 2
