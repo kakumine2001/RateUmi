@@ -16,7 +16,7 @@
 "refresh" = "Refresh rates";
 "failed" = "Update failed. Using saved rates.";
 "delay" = "~15 min delay";
-"closed" = "Market closed";
+"closed" = "Market closed when fetched";
 "fallback" = "Fallback";
 "asOf" = "As of";
 "refreshConversion" = "Refresh conversion rates";

@@ -114,6 +114,7 @@ struct RateTests {
     }
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     try daily.write(to: dir.appendingPathComponent("Rates.json"))
+    defaults.set(instant, forKey: Feed.history.checkedKey)
     var now = instant
     var requests = 0
     var status = 200
@@ -144,6 +145,7 @@ struct RateTests {
     status = 429
     await book.refresh(.conversion, force: true)
     precondition(requests == 2 && book.failed.contains(.conversion))
+    precondition(book.nextCheckInterval == 300)
     book = makeBook()
     now.addTimeInterval(299)
     await book.refresh(.conversion, force: true)
@@ -152,10 +154,59 @@ struct RateTests {
     status = 0
     await book.refresh(.conversion, force: true)
     precondition(requests == 3 && book.current.reference == batch.reference)
+    precondition(book.nextCheckInterval == 60)
     now = effective.addingTimeInterval(3600)
     book.expire()
     precondition(book.current.reference == table.reference)
     precondition(makeBook().current.reference == table.reference)
+    // Without a server deadline, wait an hour, even after relaunch and a forced refresh.
+    var limitedRequests = 0
+    func limitedBook() -> RateBook {
+      RateBook(history: table, codes: codes, directory: dir, defaults: defaults, now: { now }) {
+        request in
+        limitedRequests += 1
+        return (
+          Data(),
+          HTTPURLResponse(url: request.url!, statusCode: 429, httpVersion: nil, headerFields: nil)!
+        )
+      }
+    }
+    defaults.set(now, forKey: Feed.history.checkedKey)
+    let limited = limitedBook()
+    await limited.refresh(.conversion)
+    precondition(limited.retry[.conversion] == now.addingTimeInterval(3600))
+    precondition(limited.nextCheckInterval == 900)
+    now.addTimeInterval(3599)
+    await limitedBook().refresh(.conversion, force: true)
+    precondition(limitedRequests == 1)
+    now.addTimeInterval(1)
+    await limitedBook().refresh(.conversion, force: true)
+    precondition(limitedRequests == 2)
+
+    // Reenter the loader after the cooldown but before the first request completes.
+    // Make persistence fail by pointing the cache directory at a regular file.
+    defaults.removePersistentDomain(forName: id)
+    now = instant
+    var loads = 0
+    weak var pending: RateBook?
+    let blocked = RateBook(
+      history: table, codes: codes, directory: dir.appendingPathComponent("Rates.json"),
+      defaults: defaults, now: { now }
+    ) { request in
+      loads += 1
+      precondition(loads == 1)
+      now.addTimeInterval(61)
+      await pending?.refresh(.conversion, force: true)
+      return (
+        valid,
+        HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+      )
+    }
+    pending = blocked
+    await blocked.refresh(.conversion)
+    precondition(loads == 1 && blocked.busy.isEmpty && blocked.failed.contains(.conversion))
+    precondition(blocked.current.reference == table.reference && blocked.delayed == nil)
+    precondition(defaults.object(forKey: Feed.conversion.checkedKey) == nil)
     print("Checked delayed rates, record compatibility, throttling and offline fallback.")
   }
 }

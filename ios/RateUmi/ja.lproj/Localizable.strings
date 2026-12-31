@@ -16,7 +16,7 @@
 "refresh" = "レートを更新";
 "failed" = "更新できません。保存済みのレートを使用中です";
 "delay" = "約15分遅延";
-"closed" = "休場";
+"closed" = "取得時は休場";
 "fallback" = "代替レート";
 "asOf" = "レート時点";
 "refreshConversion" = "換算レートを更新";

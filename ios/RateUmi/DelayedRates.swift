@@ -150,6 +150,26 @@ final class RateBook {
     }
   }
 
+  // Revisit blocked foreground/reconnect attempts as soon as their cooldown permits.
+  var nextCheckInterval: TimeInterval {
+    let start = now()
+    return Feed.allCases.reduce(Feed.conversion.interval) { wait, feed in
+      let permitted = retry[feed] ?? .distantPast
+      let due = max(permitted, nextAutomaticUpdate(feed, at: start))
+      return min(wait, max(1, due.timeIntervalSince(start)))
+    }
+  }
+
+  private func nextAutomaticUpdate(_ feed: Feed, at start: Date) -> Date {
+    let hasCache = feed == .conversion ? delayed != nil : !bundled
+    guard !failed.contains(feed), hasCache,
+      let checked = defaults.object(forKey: feed.checkedKey) as? Date, checked <= start
+    else { return start }
+    let next = checked.addingTimeInterval(feed.interval)
+    if feed == .conversion, let delayed { return min(next, delayed.expiry) }
+    return next
+  }
+
   func refresh(force: Bool = false) async {
     async let quotes: Void = refresh(.conversion, force: force)
     async let chart: Void = refresh(.history, force: force)
@@ -160,11 +180,7 @@ final class RateBook {
     expire()
     let start = now()
     guard !Task.isCancelled, !busy.contains(feed), start >= retry[feed] ?? .distantPast else { return }
-    let hasCache = feed == .conversion ? delayed != nil : !bundled
-    if !force, !failed.contains(feed), hasCache,
-      let checked = defaults.object(forKey: feed.checkedKey) as? Date,
-      (0..<feed.interval).contains(start.timeIntervalSince(checked))
-    { return }
+    guard force || start >= nextAutomaticUpdate(feed, at: start) else { return }
 
     busy.insert(feed)
     defer { busy.remove(feed) }
@@ -195,24 +211,29 @@ final class RateBook {
       case .conversion:
         let batch = try DelayedRates(data, codes: codes, now: received, previous: delayed)
         guard batch.effective >= history.latest.date else { throw URLError(.badServerResponse) }
+        try cache(data, for: feed)
         delayed = batch
       case .history:
         let next = try Table(data, codes: codes)
         guard next.latest.key >= history.latest.key, next.latest.date <= received else {
           throw URLError(.badServerResponse)
         }
+        try cache(data, for: feed)
         history = next
         bundled = false
       }
       synced.insert(feed)
       failed.remove(feed)
-      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-      try data.write(to: directory.appending(path: feed.file), options: .atomic)
       defaults.set(received, forKey: feed.checkedKey)
     } catch {
       failed.insert(feed)
       synced.remove(feed)
     }
+  }
+
+  private func cache(_ data: Data, for feed: Feed) throws {
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    try data.write(to: directory.appending(path: feed.file), options: .atomic)
   }
 
   private func deferRequests(_ feed: Feed, until date: Date) {

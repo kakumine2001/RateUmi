@@ -77,7 +77,7 @@ struct RateUmiApp: App {
           while store.active && !Task.isCancelled {
             await store.rates.refresh()
             do {
-              try await Task.sleep(for: .seconds(Feed.conversion.interval))
+              try await Task.sleep(for: .seconds(store.rates.nextCheckInterval))
             } catch { return }
           }
         }
