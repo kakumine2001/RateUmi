@@ -1,6 +1,6 @@
-package dev.kakumine.kaenami;
+package dev.kakumine.rateumi;
 
-import static dev.kakumine.kaenami.MainActivity.*;
+import static dev.kakumine.rateumi.MainActivity.*;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

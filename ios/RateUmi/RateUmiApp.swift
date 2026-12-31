@@ -51,7 +51,7 @@ final class Store {
         if self?.failed == true { await self?.refresh() }
       }
     }
-    monitor.start(queue: DispatchQueue(label: "Kaenami.connectivity"))
+    monitor.start(queue: DispatchQueue(label: "RateUmi.connectivity"))
   }
 
   func t(_ key: String) -> String {
@@ -94,7 +94,7 @@ final class Store {
 }
 
 @main
-struct KaenamiApp: App {
+struct RateUmiApp: App {
   @State private var store = Store()
   @State private var monitoring = false
   @Environment(\.scenePhase) private var scene
@@ -103,7 +103,7 @@ struct KaenamiApp: App {
       Home(store: store)
         .preferredColorScheme(.dark)
         .environment(\.locale, store.locale)
-        .tint(.kaenami)
+        .tint(.rateUmi)
         .task(id: scene) {
           if !monitoring {
             monitoring = true
@@ -116,7 +116,7 @@ struct KaenamiApp: App {
 }
 
 extension Color {
-  static let kaenami = Color(red: 1, green: 0.4, blue: 0.08)
+  static let rateUmi = Color(red: 1, green: 0.4, blue: 0.08)
   static let ink = Color(red: 0.047, green: 0.047, blue: 0.059)
   static let panel = Color(red: 0.125, green: 0.125, blue: 0.142)
 }
@@ -150,8 +150,9 @@ struct Home: View {
               mark.addLine(to: CGPoint(x: 4 + offset.x, y: 13 + offset.y))
               mark.closeSubpath()
             }
-          }.fill(Color.kaenami).frame(width: 36, height: 30).accessibilityHidden(true)
-          Text("Kaenami").font(.largeTitle.bold()).lineLimit(1).minimumScaleFactor(0.6)
+          }.fill(Color.rateUmi).frame(width: 36, height: 30).accessibilityHidden(true)
+          Text(verbatim: Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "RateUmi")
+            .font(.largeTitle.bold()).lineLimit(1).minimumScaleFactor(0.6)
           Spacer()
           headerButton(.history, "clock.arrow.circlepath")
           headerButton(.settings, "slider.horizontal.3")
@@ -177,7 +178,7 @@ struct Home: View {
                 Label(store.t("add"), systemImage: "plus").font(.headline)
                   .frame(maxWidth: .infinity, minHeight: 50)
                   .background(Color.panel.opacity(0.7), in: RoundedRectangle(cornerRadius: 17))
-              }.buttonStyle(.plain).foregroundStyle(Color.kaenami)
+              }.buttonStyle(.plain).foregroundStyle(Color.rateUmi)
                 .listRowSeparator(.hidden).listRowBackground(Color.clear)
             }
             if let target = store.wallet.target {
@@ -260,7 +261,7 @@ struct Home: View {
       Rectangle().fill(
         active
           ? LinearGradient(
-            colors: [Color(red: 1, green: 0.56, blue: 0.18), .kaenami], startPoint: .topLeading,
+            colors: [Color(red: 1, green: 0.56, blue: 0.18), .rateUmi], startPoint: .topLeading,
             endPoint: .bottomTrailing)
           : LinearGradient(colors: [.panel], startPoint: .top, endPoint: .bottom)
       )
@@ -324,7 +325,7 @@ struct Home: View {
           )
           .font(.system(size: height * 0.35, weight: .semibold)).monospacedDigit()
           .minimumScaleFactor(0.29).keyboardType(.decimalPad).focused($focus, equals: code)
-          .tint(active ? .black : .kaenami).accessibilityLabel(code + " " + store.t("amount"))
+          .tint(active ? .black : .rateUmi).accessibilityLabel(code + " " + store.t("amount"))
         }
       }.padding(.horizontal, 19).padding(.vertical, 15)
     }.frame(height: height).clipShape(RoundedRectangle(cornerRadius: 26))

@@ -1,8 +1,8 @@
-# Kaenami · 汇率换算
+# RateUmi · 汇率换算
 
 | 平台 | 工程 | 最低系统 | 实现 |
 | --- | --- | --- | --- |
-| [iOS](ios/) | [Kaenami.xcodeproj](ios/Kaenami.xcodeproj) | iOS 17 | Swift、SwiftUI、Swift Charts、URLSession |
+| [iOS](ios/) | [RateUmi.xcodeproj](ios/RateUmi.xcodeproj) | iOS 17 | Swift、SwiftUI、Swift Charts、URLSession |
 | [Android](android/) | [Gradle 工程](android/app/) | Android 9（API 28） | Java、Android Views、Canvas、HttpURLConnection |
 
 两个 App 各自实现界面、计算、存储、手势与联网。每个工程都包含自己的 24 种货币资料、地标图片、图标和离线汇率，无需另一个工程参与构建。应用运行时只依赖系统框架。
@@ -18,10 +18,10 @@
 
 ### iOS
 
-用 Xcode 16 或更高版本打开 `ios/Kaenami.xcodeproj`，选择 Kaenami 和 iPhone 模拟器运行。真机安装时在 Signing & Capabilities 选择开发团队，按需修改应用标识。
+用 Xcode 16 或更高版本打开 `ios/RateUmi.xcodeproj`，选择 RateUmi 和 iPhone 模拟器运行。真机安装时在 Signing & Capabilities 选择开发团队，按需修改应用标识。
 
 ```sh
-xcodebuild -project ios/Kaenami.xcodeproj -scheme Kaenami -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project ios/RateUmi.xcodeproj -scheme RateUmi -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
 ### Android
@@ -41,9 +41,9 @@ cd android
 
 ```sh
 work=$(mktemp -d)
-swiftc ios/Kaenami/Exchange.swift ios/Tests/main.swift -o "$work/ios-test"
+swiftc ios/RateUmi/Exchange.swift ios/Tests/main.swift -o "$work/ios-test"
 "$work/ios-test" > "$work/ios"
-javac -d "$work" -cp "$JSON_JAR" android/app/src/main/java/dev/kakumine/kaenami/Exchange.java android/tests/ExchangeTest.java
-java -ea -cp "$work:$JSON_JAR" dev.kakumine.kaenami.ExchangeTest > "$work/android"
+javac -d "$work" -cp "$JSON_JAR" android/app/src/main/java/dev/kakumine/rateumi/Exchange.java android/tests/ExchangeTest.java
+java -ea -cp "$work:$JSON_JAR" dev.kakumine.rateumi.ExchangeTest > "$work/android"
 diff -u "$work/ios" "$work/android"
 ```

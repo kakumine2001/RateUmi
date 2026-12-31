@@ -33,7 +33,7 @@ struct Trend: View {
                 } label: {
                   Text(store.currency(code).flag + " " + code).font(.subheadline.bold())
                     .padding(.horizontal, 12).frame(height: 40)
-                    .background(code == target ? Color.kaenami : Color.panel, in: Capsule())
+                    .background(code == target ? Color.rateUmi : Color.panel, in: Capsule())
                     .foregroundStyle(code == target ? Color.ink : .white)
                 }
               }
@@ -66,9 +66,9 @@ struct Trend: View {
             )
             .foregroundStyle(
               LinearGradient(
-                colors: [.kaenami.opacity(0.32), .clear], startPoint: .top, endPoint: .bottom))
+                colors: [.rateUmi.opacity(0.32), .clear], startPoint: .top, endPoint: .bottom))
             LineMark(x: .value("Date", p.date), y: .value("Rate", p.value))
-              .foregroundStyle(Color.kaenami).lineStyle(StrokeStyle(lineWidth: 2.4, lineJoin: .round))
+              .foregroundStyle(Color.rateUmi).lineStyle(StrokeStyle(lineWidth: 2.4, lineJoin: .round))
           }
           RuleMark(y: .value("Start", first.value)).foregroundStyle(.white.opacity(0.25))
             .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 5]))
@@ -77,7 +77,7 @@ struct Trend: View {
               .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
           }
           PointMark(x: .value("Date", point.date), y: .value("Rate", point.value))
-            .foregroundStyle(Color.kaenami).symbolSize(70)
+            .foregroundStyle(Color.rateUmi).symbolSize(70)
         }
         .chartYScale(domain: floor...(high.value + pad))
         .chartXAxis(.hidden).chartYAxis(.hidden)
@@ -153,14 +153,14 @@ struct Info: View {
       Text(store.t("rates")).bold()
       Text(store.table.latest.key + " · " + store.t(store.status) + " · Frankfurter")
       Text(store.t("note")).foregroundStyle(.secondary)
-      if store.failed { Text(store.t("failed")).foregroundStyle(Color.kaenami) }
+      if store.failed { Text(store.t("failed")).foregroundStyle(Color.rateUmi) }
       Button {
         Task { await store.refresh(force: true) }
       } label: {
         if store.busy {
           ProgressView()
         } else {
-          Label(store.t("refresh"), systemImage: "arrow.clockwise").foregroundStyle(Color.kaenami)
+          Label(store.t("refresh"), systemImage: "arrow.clockwise").foregroundStyle(Color.rateUmi)
         }
       }.disabled(store.busy)
     }.font(.subheadline).padding(.vertical, 10)
@@ -240,7 +240,7 @@ struct Panel: View {
                   .foregroundStyle(.secondary)
                   Spacer()
                   if c.code == replacing {
-                    Image(systemName: "checkmark").foregroundStyle(Color.kaenami)
+                    Image(systemName: "checkmark").foregroundStyle(Color.rateUmi)
                   }
                 }.padding(.vertical, 5)
               }.foregroundStyle(.white)

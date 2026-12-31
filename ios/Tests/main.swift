@@ -1,6 +1,6 @@
 import Foundation
 
-let root = URL(fileURLWithPath: "ios/Kaenami")
+let root = URL(fileURLWithPath: "ios/RateUmi")
 let list = try JSONDecoder().decode(
   [Currency].self, from: Data(contentsOf: root.appendingPathComponent("Currencies.json")))
 let codes = list.map(\.code)

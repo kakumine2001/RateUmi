@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name" translatable="false">RateUmi</string>
     <string name="add">Add currency</string>
     <string name="choose">Choose currency</string>
     <string name="history">History</string>

@@ -1,4 +1,4 @@
-package dev.kakumine.kaenami;
+package dev.kakumine.rateumi;
 
 import java.math.BigDecimal;
 import java.nio.file.*;
