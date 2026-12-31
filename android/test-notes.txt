@@ -1,1 +1,0 @@
-Check currency conversions and saved history after updating from the first internal build. Try switching between 7, 30 and 90 days in the chart.

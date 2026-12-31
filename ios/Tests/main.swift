@@ -16,7 +16,14 @@ for source in codes {
       precondition(points.count > 1 && points.last!.id == table.latest.key)
       precondition(
         points.first!.date >= table.latest.date.addingTimeInterval(Double(-86400 * period)))
-      print(source, dest, period, points.count, Money.format(points.last!.rate * 1000, 6))
+      let amount = points.last!.rate * 1000
+      var expected = 1000 * table.latest.prices[dest]! / table.latest.prices[source]!
+      var rounded = Decimal()
+      NSDecimalRound(&rounded, &expected, 6, .plain)
+      let formatted = Money.format(amount, 6)
+      precondition(formatted.split(separator: ".").last?.count == 6)
+      precondition(Decimal(string: formatted.replacingOccurrences(of: ",", with: "")) == rounded)
+      print(source, dest, period, points.count, formatted)
     }
   }
 }

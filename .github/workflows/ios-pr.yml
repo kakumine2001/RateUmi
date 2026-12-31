@@ -34,6 +34,6 @@ jobs:
         run: |
           xcodebuild -version
           [[ "$(xcrun --sdk iphonesimulator --show-sdk-version)" == 27.* ]]
-          bash scripts/check-exchange.sh ios
+          bash scripts/check-exchange.sh
           xcodebuild -quiet -project ios/RateUmi.xcodeproj -scheme RateUmi \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
