@@ -92,7 +92,7 @@ jobs:
           xcodebuild -version
           xcodebuild -version | grep -E '^Xcode 27([.]|$)'
           xcrun --sdk iphoneos --show-sdk-version | grep -E '^27([.]|$)'
-          swiftc ios/RateUmi/Exchange.swift ios/Tests/main.swift -o "$RUNNER_TEMP/test"
+          swiftc ios/RateUmi/{AppLanguage,Exchange}.swift ios/Tests/main.swift -o "$RUNNER_TEMP/test"
           "$RUNNER_TEMP/test" > /dev/null
 
       - name: Verify app and internal group, then allocate the next build number

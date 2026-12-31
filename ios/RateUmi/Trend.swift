@@ -20,6 +20,9 @@ struct Trend: View {
     let point = nearest(selected, in: points) ?? last
     let pad = max((high.value - low.value) * 0.08, high.value * 0.00001)
     let floor = low.value - pad
+    let dateLabel = store.t("date")
+    let rateLabel = store.t("rate")
+    let lowLabel = store.t("low")
     VStack(alignment: .leading, spacing: 12) {
       if store.wallet.cards.count > 2 {
         HStack {
@@ -39,7 +42,8 @@ struct Trend: View {
               }
             }
           }
-        }.accessibilityLabel(store.t("compare"))
+        }.environment(\.layoutDirection, .leftToRight)
+          .accessibilityLabel(store.t("compare"))
       }
       VStack(alignment: .leading, spacing: 10) {
         HStack {
@@ -48,7 +52,7 @@ struct Trend: View {
           Spacer(minLength: 4)
           Text("\(period)" + store.t("days") + String(format: "  %+.2f%%", change))
             .font(.subheadline.bold()).foregroundStyle(change < 0 ? Color.red : .mint)
-          if !detail { Image(systemName: "chevron.right").foregroundStyle(.secondary) }
+          if !detail { Image(systemName: "chevron.forward").foregroundStyle(.secondary) }
         }
         if detail {
           Text(date(point, full: true)).foregroundStyle(.secondary)
@@ -62,21 +66,21 @@ struct Trend: View {
         Chart {
           ForEach(points) { p in
             AreaMark(
-              x: .value(store.t("date"), p.date), yStart: .value(store.t("low"), floor), yEnd: .value(store.t("rate"), p.value)
+              x: .value(dateLabel, p.date), yStart: .value(lowLabel, floor), yEnd: .value(rateLabel, p.value)
             )
             .foregroundStyle(
               LinearGradient(
                 colors: [.rateUmi.opacity(0.32), .clear], startPoint: .top, endPoint: .bottom))
-            LineMark(x: .value(store.t("date"), p.date), y: .value(store.t("rate"), p.value))
+            LineMark(x: .value(dateLabel, p.date), y: .value(rateLabel, p.value))
               .foregroundStyle(Color.rateUmi).lineStyle(StrokeStyle(lineWidth: 2.4, lineJoin: .round))
           }
           RuleMark(y: .value(store.t("start"), first.value)).foregroundStyle(.white.opacity(0.25))
             .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 5]))
           if detail {
-            RuleMark(x: .value(store.t("date"), point.date)).foregroundStyle(.secondary)
+            RuleMark(x: .value(dateLabel, point.date)).foregroundStyle(.secondary)
               .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
           }
-          PointMark(x: .value(store.t("date"), point.date), y: .value(store.t("rate"), point.value))
+          PointMark(x: .value(dateLabel, point.date), y: .value(rateLabel, point.value))
             .foregroundStyle(Color.rateUmi).symbolSize(70)
         }
         .environment(\.layoutDirection, .leftToRight)
