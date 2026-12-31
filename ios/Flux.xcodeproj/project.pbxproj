@@ -1,0 +1,54 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+ F00000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 1600;}; buildConfigurationList = F00000000000000000000002; developmentRegion = en; knownRegions = (en, ja, zh, Base); mainGroup = F00000000000000000000003; productRefGroup = F00000000000000000000004; preferredProjectObjectVersion = 77; projectDirPath = ""; projectRoot = ""; targets = (F00000000000000000000005,); };
+ F00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000006, F00000000000000000000007,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ F00000000000000000000003 = {isa = PBXGroup; children = (F00000000000000000000008, F00000000000000000000004,); sourceTree = "<group>"; };
+ F00000000000000000000004 = {isa = PBXGroup; children = (F00000000000000000000009,); name = Products; sourceTree = "<group>"; };
+ F00000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = F00000000000000000000010; buildPhases = (F00000000000000000000011, F00000000000000000000012, F00000000000000000000013,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (F00000000000000000000008,); name = Flux; productName = Flux; productReference = F00000000000000000000009; productType = "com.apple.product-type.application"; };
+ F00000000000000000000008 = {isa = PBXFileSystemSynchronizedRootGroup; path = Flux; sourceTree = "<group>"; };
+ F00000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flux.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ F00000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000014, F00000000000000000000015,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ F00000000000000000000011 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ F00000000000000000000012 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ F00000000000000000000013 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+ F00000000000000000000006 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; };
+ F00000000000000000000014 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+    ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+    CODE_SIGN_STYLE = Automatic;
+    CURRENT_PROJECT_VERSION = 1;
+    GENERATE_INFOPLIST_FILE = YES;
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+    INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+    MARKETING_VERSION = 1.0;
+    PRODUCT_BUNDLE_IDENTIFIER = dev.kakumine.flux;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+    SUPPORTS_MACCATALYST = NO;
+    SWIFT_VERSION = 5.0;
+    TARGETED_DEVICE_FAMILY = 1;
+ }; };
+ F00000000000000000000007 = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; };
+ F00000000000000000000015 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+    ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+    CODE_SIGN_STYLE = Automatic;
+    CURRENT_PROJECT_VERSION = 1;
+    GENERATE_INFOPLIST_FILE = YES;
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+    INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+    MARKETING_VERSION = 1.0;
+    PRODUCT_BUNDLE_IDENTIFIER = dev.kakumine.flux;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+    SUPPORTS_MACCATALYST = NO;
+    SWIFT_VERSION = 5.0;
+    TARGETED_DEVICE_FAMILY = 1;
+ }; };
+ };
+ rootObject = F00000000000000000000001;
+}

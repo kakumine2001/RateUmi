@@ -1,0 +1,254 @@
+import Charts
+import SwiftUI
+
+struct Trend: View {
+  @Bindable var store: Store
+  let target: String
+  let detail: Bool
+  var open: () -> Void
+  @State private var selected: Date?
+
+  var body: some View {
+    let base = store.wallet.base
+    let period = store.wallet.period
+    let points = store.table.series(from: base, to: target, period: period)
+    let first = points[0]
+    let last = points[points.count - 1]
+    let low = points.min { $0.value < $1.value }!
+    let high = points.max { $0.value < $1.value }!
+    let change = (last.value / first.value - 1) * 100
+    let point = nearest(selected, in: points) ?? last
+    let pad = max((high.value - low.value) * 0.08, high.value * 0.00001)
+    let floor = low.value - pad
+    VStack(alignment: .leading, spacing: 12) {
+      if store.wallet.cards.count > 2 {
+        HStack {
+          Text(base + " →").bold()
+          ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+              ForEach(store.wallet.cards.filter { $0 != base }, id: \.self) { code in
+                Button {
+                  selected = nil
+                  store.wallet.target = code
+                } label: {
+                  Text(store.currency(code).flag + " " + code).font(.subheadline.bold())
+                    .padding(.horizontal, 12).frame(height: 40)
+                    .background(code == target ? Color.flux : Color.panel, in: Capsule())
+                    .foregroundStyle(code == target ? Color.ink : .white)
+                }
+              }
+            }
+          }
+        }.accessibilityLabel(store.t("compare"))
+      }
+      VStack(alignment: .leading, spacing: 10) {
+        HStack {
+          Text(detail ? "\(base) → \(target)" : quote(last)).bold().lineLimit(1).minimumScaleFactor(
+            0.65)
+          Spacer(minLength: 4)
+          Text("\(period)" + store.t("days") + String(format: "  %+.2f%%", change))
+            .font(.subheadline.bold()).foregroundStyle(change < 0 ? Color.red : .mint)
+          if !detail { Image(systemName: "chevron.right").foregroundStyle(.secondary) }
+        }
+        if detail {
+          Text(date(point, full: true)).foregroundStyle(.secondary)
+          Text(quote(point)).font(.title2.bold()).minimumScaleFactor(0.6).lineLimit(1)
+          Text(
+            store.wallet.display(base, table: store.table) + " " + base + " → "
+              + Money.format(store.wallet.amount * point.rate, store.wallet.places) + " " + target
+          )
+          .foregroundStyle(.secondary)
+        }
+        Chart {
+          ForEach(points) { p in
+            AreaMark(
+              x: .value("Date", p.date), yStart: .value("Min", floor), yEnd: .value("Rate", p.value)
+            )
+            .foregroundStyle(
+              LinearGradient(
+                colors: [.flux.opacity(0.32), .clear], startPoint: .top, endPoint: .bottom))
+            LineMark(x: .value("Date", p.date), y: .value("Rate", p.value))
+              .foregroundStyle(Color.flux).lineStyle(StrokeStyle(lineWidth: 2.4, lineJoin: .round))
+          }
+          RuleMark(y: .value("Start", first.value)).foregroundStyle(.white.opacity(0.25))
+            .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 5]))
+          if detail {
+            RuleMark(x: .value("Day", point.date)).foregroundStyle(.secondary)
+              .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+          }
+          PointMark(x: .value("Date", point.date), y: .value("Rate", point.value))
+            .foregroundStyle(Color.flux).symbolSize(70)
+        }
+        .chartYScale(domain: floor...(high.value + pad))
+        .chartXAxis(.hidden).chartYAxis(.hidden)
+        .chartXSelection(
+          value: Binding<Date?>(get: { selected }, set: { if let day = $0 { selected = day } })
+        )
+        .allowsHitTesting(detail)
+        .frame(height: detail ? 215 : 82)
+        HStack {
+          Text(date(first))
+          Spacer()
+          Text(date(last))
+        }.font(.caption).foregroundStyle(.secondary)
+      }
+      .contentShape(Rectangle())
+      .onTapGesture { if !detail { open() } }
+      .accessibilityAction(named: Text(store.t("trend"))) { open() }
+      if detail {
+        Picker(store.t("trend"), selection: $store.wallet.period) {
+          ForEach([7, 30, 90], id: \.self) { days in
+            Text(String(days) + store.t("days")).tag(days)
+          }
+        }.pickerStyle(.segmented).onChange(of: period) { selected = nil }
+        HStack {
+          stat("low", low)
+          stat("high", high)
+        }
+        Info(store: store)
+      } else {
+        Text(last.id + " · " + store.t(store.status)).font(.caption).foregroundStyle(.secondary)
+      }
+    }.buttonStyle(.plain).monospacedDigit()
+  }
+
+  func nearest(_ date: Date?, in points: [Quote]) -> Quote? {
+    guard let date else { return nil }
+    return points.min {
+      abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date))
+    }
+  }
+
+  func date(_ p: Quote, full: Bool = false) -> String {
+    let f = DateFormatter()
+    f.locale = store.locale
+    f.timeZone = TimeZone(secondsFromGMT: 0)
+    f.setLocalizedDateFormatFromTemplate(full ? "yMMMd" : "MMMd")
+    return f.string(from: p.date)
+  }
+
+  func price(_ p: Quote) -> String {
+    Money.format(p.rate, min(10, max(2, 5 - Int(Foundation.floor(log10(p.value))))))
+  }
+
+  func quote(_ p: Quote) -> String { "1 " + store.wallet.base + " = " + price(p) + " " + target }
+
+  func stat(_ key: String, _ p: Quote) -> some View {
+    Button {
+      selected = p.date
+    } label: {
+      VStack(alignment: .leading, spacing: 7) {
+        Text(store.t(key) + " · " + date(p)).font(.caption).foregroundStyle(.secondary)
+        Text(price(p)).font(.headline)
+      }.frame(maxWidth: .infinity, alignment: .leading).padding().background(
+        Color.panel, in: RoundedRectangle(cornerRadius: 16))
+    }
+  }
+}
+
+struct Info: View {
+  let store: Store
+  var body: some View {
+    VStack(alignment: .leading, spacing: 9) {
+      Text(store.t("rates")).bold()
+      Text(store.table.latest.key + " · " + store.t(store.status) + " · Frankfurter")
+      Text(store.t("note")).foregroundStyle(.secondary)
+      if store.failed { Text(store.t("failed")).foregroundStyle(Color.flux) }
+      Button {
+        Task { await store.refresh(force: true) }
+      } label: {
+        if store.busy {
+          ProgressView()
+        } else {
+          Label(store.t("refresh"), systemImage: "arrow.clockwise").foregroundStyle(Color.flux)
+        }
+      }.disabled(store.busy)
+    }.font(.subheadline).padding(.vertical, 10)
+  }
+}
+
+struct Panel: View {
+  @Bindable var store: Store
+  let page: Page
+  let replacing: String?
+  @Environment(\.dismiss) private var dismiss
+  @State private var confirm = false
+
+  var body: some View {
+    NavigationStack {
+      Group {
+        switch page {
+        case .trend:
+          if let target = store.wallet.target {
+            ScrollView { Trend(store: store, target: target, detail: true) {}.padding() }
+          }
+        case .settings:
+          Form {
+            Section(store.t("places")) {
+              Picker(store.t("places"), selection: $store.wallet.places) {
+                ForEach([0, 2, 4, 6], id: \.self) { Text(String($0)).tag($0) }
+              }.pickerStyle(.segmented)
+              Toggle(store.t("motion"), isOn: $store.wallet.motion)
+            }
+            Section(store.t("language")) {
+              Picker(store.t("language"), selection: $store.wallet.language) {
+                Text("中文").tag("zh")
+                Text("日本語").tag("ja")
+                Text("English").tag("en")
+              }.pickerStyle(.segmented)
+            }
+            Info(store: store)
+          }
+        case .history:
+          if store.wallet.records.isEmpty {
+            ContentUnavailableView(store.t("empty"), systemImage: "clock")
+          } else {
+            List {
+              ForEach(store.wallet.records.indices, id: \.self) { index in
+                Text(store.wallet.records[index]).textSelection(.enabled).monospacedDigit()
+              }
+              Button(store.t("clear"), role: .destructive) { confirm = true }
+            }.confirmationDialog(store.t("clear"), isPresented: $confirm) {
+              Button(store.t("clear"), role: .destructive) { store.wallet.records.removeAll() }
+              Button(store.t("cancel"), role: .cancel) {}
+            }
+          }
+        case .add, .choose:
+          List {
+            if let replacing, store.wallet.cards.count > 1 {
+              Button(store.t("remove") + " " + replacing, role: .destructive) {
+                store.wallet.remove(replacing, table: store.table)
+                dismiss()
+              }
+            }
+            ForEach(
+              store.currencies.filter {
+                !store.wallet.cards.contains($0.code) || $0.code == replacing
+              }
+            ) { c in
+              Button {
+                store.wallet.set(c.code, replacing: replacing)
+                dismiss()
+              } label: {
+                HStack {
+                  Text(c.flag).font(.title)
+                  Text(c.code).bold()
+                  Text(
+                    store.wallet.language == "zh"
+                      ? c.zh : store.locale.localizedString(forCurrencyCode: c.code) ?? c.code
+                  )
+                  .foregroundStyle(.secondary)
+                  Spacer()
+                  if c.code == replacing {
+                    Image(systemName: "checkmark").foregroundStyle(Color.flux)
+                  }
+                }.padding(.vertical, 5)
+              }.foregroundStyle(.white)
+            }
+          }
+        }
+      }.navigationTitle(store.t(page.rawValue))
+        .toolbar { Button(store.t("done")) { dismiss() } }
+    }
+  }
+}

@@ -1,0 +1,440 @@
+[
+  {
+    "code": "USD",
+    "flag": "🇺🇸",
+    "symbol": "$",
+    "zh": "美元",
+    "locations": [
+      "US",
+      "PR",
+      "VI",
+      "GU",
+      "AS",
+      "MP",
+      "US/Eastern",
+      "US/Pacific",
+      "Pacific/Pago_Pago",
+      "Pacific/Guam",
+      "Pacific/Saipan",
+      "America/Puerto_Rico",
+      "America/New_York",
+      "America/Detroit",
+      "America/Kentucky/Louisville",
+      "America/Kentucky/Monticello",
+      "America/Indiana/Indianapolis",
+      "America/Indiana/Vincennes",
+      "America/Indiana/Winamac",
+      "America/Indiana/Marengo",
+      "America/Indiana/Petersburg",
+      "America/Indiana/Vevay",
+      "America/Chicago",
+      "America/Indiana/Tell_City",
+      "America/Indiana/Knox",
+      "America/Menominee",
+      "America/North_Dakota/Center",
+      "America/North_Dakota/New_Salem",
+      "America/North_Dakota/Beulah",
+      "America/Denver",
+      "America/Boise",
+      "America/Phoenix",
+      "America/Los_Angeles",
+      "America/Anchorage",
+      "America/Juneau",
+      "America/Sitka",
+      "America/Metlakatla",
+      "America/Yakutat",
+      "America/Nome",
+      "America/Adak",
+      "Pacific/Honolulu",
+      "America/St_Thomas"
+    ]
+  },
+  {
+    "code": "CNY",
+    "flag": "🇨🇳",
+    "symbol": "¥",
+    "zh": "人民币",
+    "locations": [
+      "CN",
+      "PRC",
+      "Asia/Shanghai",
+      "Asia/Urumqi"
+    ]
+  },
+  {
+    "code": "EUR",
+    "flag": "🇪🇺",
+    "symbol": "€",
+    "zh": "欧元",
+    "locations": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "DE",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PT",
+      "SI",
+      "SK",
+      "AD",
+      "MC",
+      "SM",
+      "VA",
+      "ME",
+      "XK",
+      "Europe/Andorra",
+      "Europe/Vienna",
+      "Europe/Brussels",
+      "Europe/Sofia",
+      "Asia/Nicosia",
+      "Asia/Famagusta",
+      "Europe/Berlin",
+      "Europe/Busingen",
+      "Europe/Tallinn",
+      "Europe/Madrid",
+      "Africa/Ceuta",
+      "Atlantic/Canary",
+      "Europe/Helsinki",
+      "Europe/Paris",
+      "Europe/Athens",
+      "Europe/Zagreb",
+      "Europe/Dublin",
+      "Europe/Rome",
+      "Europe/Vilnius",
+      "Europe/Luxembourg",
+      "Europe/Riga",
+      "Europe/Monaco",
+      "Europe/Podgorica",
+      "Europe/Malta",
+      "Europe/Amsterdam",
+      "Europe/Lisbon",
+      "Atlantic/Madeira",
+      "Atlantic/Azores",
+      "Europe/Ljubljana",
+      "Europe/Bratislava",
+      "Europe/San_Marino",
+      "Europe/Vatican"
+    ]
+  },
+  {
+    "code": "JPY",
+    "flag": "🇯🇵",
+    "symbol": "¥",
+    "zh": "日元",
+    "locations": [
+      "JP",
+      "Japan",
+      "Asia/Tokyo"
+    ]
+  },
+  {
+    "code": "HKD",
+    "flag": "🇭🇰",
+    "symbol": "HK$",
+    "zh": "港币",
+    "locations": [
+      "HK",
+      "Hongkong",
+      "Asia/Hong_Kong"
+    ]
+  },
+  {
+    "code": "GBP",
+    "flag": "🇬🇧",
+    "symbol": "£",
+    "zh": "英镑",
+    "locations": [
+      "GB",
+      "GG",
+      "JE",
+      "IM",
+      "Europe/London",
+      "Europe/Guernsey",
+      "Europe/Isle_of_Man",
+      "Europe/Jersey"
+    ]
+  },
+  {
+    "code": "KRW",
+    "flag": "🇰🇷",
+    "symbol": "₩",
+    "zh": "韩元",
+    "locations": [
+      "KR",
+      "Asia/Seoul"
+    ]
+  },
+  {
+    "code": "AUD",
+    "flag": "🇦🇺",
+    "symbol": "A$",
+    "zh": "澳元",
+    "locations": [
+      "AU",
+      "CX",
+      "CC",
+      "NF",
+      "Australia/Lord_Howe",
+      "Antarctica/Macquarie",
+      "Australia/Hobart",
+      "Australia/Melbourne",
+      "Australia/Sydney",
+      "Australia/Broken_Hill",
+      "Australia/Brisbane",
+      "Australia/Lindeman",
+      "Australia/Adelaide",
+      "Australia/Darwin",
+      "Australia/Perth",
+      "Australia/Eucla",
+      "Indian/Cocos",
+      "Indian/Christmas",
+      "Pacific/Norfolk"
+    ]
+  },
+  {
+    "code": "CAD",
+    "flag": "🇨🇦",
+    "symbol": "C$",
+    "zh": "加拿大元",
+    "locations": [
+      "CA",
+      "America/Montreal",
+      "America/Yellowknife",
+      "America/St_Johns",
+      "America/Halifax",
+      "America/Glace_Bay",
+      "America/Moncton",
+      "America/Goose_Bay",
+      "America/Blanc-Sablon",
+      "America/Toronto",
+      "America/Iqaluit",
+      "America/Atikokan",
+      "America/Winnipeg",
+      "America/Resolute",
+      "America/Rankin_Inlet",
+      "America/Regina",
+      "America/Swift_Current",
+      "America/Edmonton",
+      "America/Cambridge_Bay",
+      "America/Inuvik",
+      "America/Vancouver",
+      "America/Creston",
+      "America/Dawson_Creek",
+      "America/Fort_Nelson",
+      "America/Whitehorse",
+      "America/Dawson"
+    ]
+  },
+  {
+    "code": "SGD",
+    "flag": "🇸🇬",
+    "symbol": "S$",
+    "zh": "新加坡元",
+    "locations": [
+      "SG",
+      "Asia/Singapore"
+    ]
+  },
+  {
+    "code": "THB",
+    "flag": "🇹🇭",
+    "symbol": "฿",
+    "zh": "泰铢",
+    "locations": [
+      "TH",
+      "Asia/Bangkok"
+    ]
+  },
+  {
+    "code": "NZD",
+    "flag": "🇳🇿",
+    "symbol": "NZ$",
+    "zh": "新西兰元",
+    "locations": [
+      "NZ",
+      "CK",
+      "NU",
+      "TK",
+      "NZ",
+      "Pacific/Rarotonga",
+      "Pacific/Niue",
+      "Pacific/Auckland",
+      "Pacific/Chatham",
+      "Pacific/Fakaofo"
+    ]
+  },
+  {
+    "code": "CHF",
+    "flag": "🇨🇭",
+    "symbol": "CHF",
+    "zh": "瑞士法郎",
+    "locations": [
+      "CH",
+      "LI",
+      "Europe/Zurich",
+      "Europe/Vaduz"
+    ]
+  },
+  {
+    "code": "MYR",
+    "flag": "🇲🇾",
+    "symbol": "RM",
+    "zh": "马来西亚林吉特",
+    "locations": [
+      "MY",
+      "Asia/Kuala_Lumpur",
+      "Asia/Kuching"
+    ]
+  },
+  {
+    "code": "PHP",
+    "flag": "🇵🇭",
+    "symbol": "₱",
+    "zh": "菲律宾比索",
+    "locations": [
+      "PH",
+      "Asia/Manila"
+    ]
+  },
+  {
+    "code": "INR",
+    "flag": "🇮🇳",
+    "symbol": "₹",
+    "zh": "印度卢比",
+    "locations": [
+      "IN",
+      "Asia/Calcutta",
+      "Asia/Kolkata"
+    ]
+  },
+  {
+    "code": "IDR",
+    "flag": "🇮🇩",
+    "symbol": "Rp",
+    "zh": "印尼盾",
+    "locations": [
+      "ID",
+      "Asia/Jakarta",
+      "Asia/Pontianak",
+      "Asia/Makassar",
+      "Asia/Jayapura"
+    ]
+  },
+  {
+    "code": "DKK",
+    "flag": "🇩🇰",
+    "symbol": "kr",
+    "zh": "丹麦克朗",
+    "locations": [
+      "DK",
+      "GL",
+      "FO",
+      "Europe/Copenhagen",
+      "Atlantic/Faroe",
+      "America/Nuuk",
+      "America/Danmarkshavn",
+      "America/Scoresbysund",
+      "America/Thule"
+    ]
+  },
+  {
+    "code": "SEK",
+    "flag": "🇸🇪",
+    "symbol": "kr",
+    "zh": "瑞典克朗",
+    "locations": [
+      "SE",
+      "Europe/Stockholm"
+    ]
+  },
+  {
+    "code": "NOK",
+    "flag": "🇳🇴",
+    "symbol": "kr",
+    "zh": "挪威克朗",
+    "locations": [
+      "NO",
+      "SJ",
+      "Europe/Oslo",
+      "Arctic/Longyearbyen"
+    ]
+  },
+  {
+    "code": "MXN",
+    "flag": "🇲🇽",
+    "symbol": "$",
+    "zh": "墨西哥比索",
+    "locations": [
+      "MX",
+      "America/Mexico_City",
+      "America/Cancun",
+      "America/Merida",
+      "America/Monterrey",
+      "America/Matamoros",
+      "America/Chihuahua",
+      "America/Ciudad_Juarez",
+      "America/Ojinaga",
+      "America/Mazatlan",
+      "America/Bahia_Banderas",
+      "America/Hermosillo",
+      "America/Tijuana"
+    ]
+  },
+  {
+    "code": "BRL",
+    "flag": "🇧🇷",
+    "symbol": "R$",
+    "zh": "巴西雷亚尔",
+    "locations": [
+      "BR",
+      "America/Noronha",
+      "America/Belem",
+      "America/Fortaleza",
+      "America/Recife",
+      "America/Araguaina",
+      "America/Maceio",
+      "America/Bahia",
+      "America/Sao_Paulo",
+      "America/Campo_Grande",
+      "America/Cuiaba",
+      "America/Santarem",
+      "America/Porto_Velho",
+      "America/Boa_Vista",
+      "America/Manaus",
+      "America/Eirunepe",
+      "America/Rio_Branco"
+    ]
+  },
+  {
+    "code": "TRY",
+    "flag": "🇹🇷",
+    "symbol": "₺",
+    "zh": "土耳其里拉",
+    "locations": [
+      "TR",
+      "Europe/Istanbul"
+    ]
+  },
+  {
+    "code": "ZAR",
+    "flag": "🇿🇦",
+    "symbol": "R",
+    "zh": "南非兰特",
+    "locations": [
+      "ZA",
+      "Africa/Johannesburg"
+    ]
+  }
+]

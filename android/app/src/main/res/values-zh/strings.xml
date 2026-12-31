@@ -1,0 +1,32 @@
+<resources>
+    <string name="add">添加币种</string>
+    <string name="choose">选择币种</string>
+    <string name="history">换算记录</string>
+    <string name="empty">输入金额后自动保存换算记录</string>
+    <string name="clear">清空记录</string>
+    <string name="cancel">取消</string>
+    <string name="settings">设置</string>
+    <string name="motion">动态效果</string>
+    <string name="places">结果小数位数</string>
+    <string name="language">语言</string>
+    <string name="rates">欧洲央行每日参考汇率</string>
+    <string name="note">仅供参考，实际汇率及手续费以银行报价为准。</string>
+    <string name="bundled">内置数据</string>
+    <string name="cached">本地缓存</string>
+    <string name="synced">已同步</string>
+    <string name="refresh">更新汇率</string>
+    <string name="failed">更新失败，沿用已有汇率</string>
+    <string name="trend">汇率走势</string>
+    <string name="days">天</string>
+    <string name="low">最低</string>
+    <string name="high">最高</string>
+    <string name="remove">移除</string>
+    <string name="copy">复制金额</string>
+    <string name="copied">已复制</string>
+    <string name="amount">输入金额</string>
+    <string name="done">完成</string>
+    <string name="compare">对比币种</string>
+    <string name="move">长按拖动排序</string>
+    <string name="up">上移</string>
+    <string name="down">下移</string>
+</resources>
