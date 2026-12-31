@@ -12,3 +12,11 @@ local.properties
 *.keystore
 *.apk
 *.aab
+*.ipa
+*.mobileprovision
+*.p8
+*.p12
+*.pem
+*.key
+*service-account*.json
+__pycache__/

@@ -1,0 +1,99 @@
+name: Android internal release
+
+on:
+  push:
+    branches: [main]
+    paths: [android/app/build.gradle]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-internal
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main' && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: version
+        name: Release a new versionCode or run manually
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          version() {
+            git show "$1:android/app/build.gradle" | sed -nE 's/^[[:space:]]*versionCode[[:space:]]+([1-9][0-9]*)[[:space:]]*$/\1/p'
+          }
+          code=$(version HEAD)
+          [[ "$code" =~ ^[1-9][0-9]*$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            previous=$(version "$BEFORE")
+            [[ "$previous" =~ ^[1-9][0-9]*$ ]]
+            if (( code <= previous )); then
+              echo "No versionCode increase. Skipping release."
+              exit 0
+            fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.version != ''
+    environment: android-internal
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build APK and app bundle without signing credentials
+        working-directory: android
+        run: |
+          "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          ./gradlew --no-daemon :app:assembleRelease :app:bundleRelease
+      - name: Sign and verify both files
+        working-directory: android/app/build/outputs
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/upload.XXXXXX")
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "${KEYSTORE_BASE64:?Missing keystore}" | base64 --decode > "$key"
+          unset KEYSTORE_BASE64
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" sign --ks "$key" --ks-key-alias "${KEY_ALIAS:?}" \
+            --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out RateUmi.apk apk/release/app-release-unsigned.apk
+          "$signer" verify RateUmi.apk
+          jarsigner -keystore "$key" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD \
+            -signedjar RateUmi.aab bundle/release/app-release.aab "$KEY_ALIAS"
+          jarsigner -verify -strict -keystore "$key" -storepass:env STORE_PASSWORD RateUmi.aab "$KEY_ALIAS"
+      - name: Upload to Google Play internal testing only
+        if: vars.PLAY_INTERNAL_ENABLED == 'true'
+        env:
+          PLAY_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          VERSION_CODE: ${{ needs.plan.outputs.version }}
+          PLAY_DRAFT: ${{ vars.PLAY_DRAFT }}
+        run: node scripts/android-play.mjs
+      - name: Remove signed builds from the runner
+        if: always()
+        run: rm -f android/app/build/outputs/RateUmi.{apk,apk.idsig,aab}
