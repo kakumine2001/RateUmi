@@ -76,6 +76,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # An explicit SHA keeps origin/main at the live branch tip even on a rerun.
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - name: Reject superseded releases after acquiring the queue slot
         run: |
