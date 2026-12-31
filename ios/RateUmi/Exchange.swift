@@ -23,7 +23,24 @@ struct Quote: Identifiable {
   var value: Double { NSDecimalNumber(decimal: rate).doubleValue }
 }
 
-struct Table {
+enum RateReference: Codable, Equatable {
+  case daily(String)
+  case delayed(Date, closed: Bool)
+}
+
+protocol Pricing {
+  var prices: [String: Decimal] { get }
+  var reference: RateReference { get }
+}
+
+extension Pricing {
+  func convert(_ amount: Decimal, from: String, to: String) -> Decimal {
+    if from == to { return amount }
+    return amount * prices[to]! / prices[from]!
+  }
+}
+
+struct Table: Pricing {
   struct Response: Decodable {
     let base: String
     let rates: [String: [String: Decimal]]
@@ -35,6 +52,9 @@ struct Table {
   }
   let days: [Day]
   var latest: Day { days[days.count - 1] }
+  var prices: [String: Decimal] { latest.prices }
+  var reference: RateReference { .daily(latest.key) }
+
   static func iso() -> DateFormatter {
     let f = DateFormatter()
     f.locale = Locale(identifier: "en_US_POSIX")
@@ -56,11 +76,6 @@ struct Table {
       return Day(key: key, date: date, prices: prices)
     }
     guard days.count >= 20 else { throw CocoaError(.fileReadCorruptFile) }
-  }
-
-  func convert(_ amount: Decimal, from: String, to: String) -> Decimal {
-    if from == to { return amount }
-    return amount * latest.prices[to]! / latest.prices[from]!
   }
 
   func series(from: String, to: String, period: Int) -> [Quote] {
@@ -123,19 +138,27 @@ struct Wallet: Codable {
     ["zh", "ja", "en"].first { Locale.preferredLanguages.first?.hasPrefix($0) == true } ?? "en"
   var records: [String] = []
 
+  // References cover the newest prefix only. Older wallets contain just the original text.
+  private(set) var recordRates: [RateReference]?
+
+  mutating func clearRecords() {
+    records.removeAll()
+    recordRates = nil
+  }
+
   init(pair: [String]) {
     cards = pair
     base = pair[0]
     target = pair[1]
   }
-  mutating func activate(_ code: String, table: Table) {
+  mutating func activate(_ code: String, table: any Pricing) {
     guard code != base, cards.contains(code) else { return }
     amount = table.convert(amount, from: base, to: code)
     target = base
     base = code
     converted = true
   }
-  mutating func remove(_ code: String, table: Table) {
+  mutating func remove(_ code: String, table: any Pricing) {
     guard cards.count > 1, let i = cards.firstIndex(of: code) else { return }
     if code == base { activate(cards[i + 1 < cards.count ? i + 1 : i - 1], table: table) }
     cards.remove(at: i)
@@ -152,15 +175,17 @@ struct Wallet: Codable {
       if target == nil { target = code }
     }
   }
-  func display(_ code: String, table: Table) -> String {
+  func display(_ code: String, table: any Pricing) -> String {
     let digits = code == base && !converted ? max(0, -amount.exponent) : places
     return Money.format(table.convert(amount, from: base, to: code), digits)
   }
-  mutating func record(_ table: Table) {
+  mutating func record(_ table: any Pricing) {
     guard cards.count > 1 else { return }
     let text = ([base] + cards.filter { $0 != base }).map {
       display($0, table: table) + " " + $0
     }.joined(separator: "  ·  ")
-    if records.first != text { records = [text] + Array(records.prefix(39)) }
+    guard records.first != text || recordRates?.first != table.reference else { return }
+    recordRates = [table.reference] + Array((recordRates ?? []).prefix(39))
+    records = [text] + Array(records.prefix(39))
   }
 }

@@ -1,0 +1,1 @@
+Convert an amount between two non-USD currencies. Check the delay, quote time and Rates by Exchangerate.dev link on the home screen and in the saved conversion. Try refreshing, then reopen the app offline and check the source and date. Compare the 7, 30 and 90 day charts with the daily Frankfurter rates.

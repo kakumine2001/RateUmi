@@ -15,6 +15,11 @@
 "synced" = "更新済み";
 "refresh" = "レートを更新";
 "failed" = "更新できません。保存済みのレートを使用中です";
+"delay" = "約15分遅延";
+"closed" = "休場";
+"fallback" = "代替レート";
+"asOf" = "レート時点";
+"refreshConversion" = "換算レートを更新";
 "trend" = "レート推移";
 "days" = "日";
 "low" = "安値";

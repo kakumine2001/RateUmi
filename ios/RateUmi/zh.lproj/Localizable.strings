@@ -15,6 +15,11 @@
 "synced" = "已同步";
 "refresh" = "更新汇率";
 "failed" = "更新失败，沿用已有汇率";
+"delay" = "约延迟 15 分钟";
+"closed" = "休市";
+"fallback" = "备用汇率";
+"asOf" = "报价时间";
+"refreshConversion" = "更新换算汇率";
 "trend" = "汇率走势";
 "days" = "天";
 "low" = "最低";

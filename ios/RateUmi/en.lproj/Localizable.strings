@@ -15,6 +15,11 @@
 "synced" = "Synced";
 "refresh" = "Refresh rates";
 "failed" = "Update failed. Using saved rates.";
+"delay" = "~15 min delay";
+"closed" = "Market closed";
+"fallback" = "Fallback";
+"asOf" = "As of";
+"refreshConversion" = "Refresh conversion rates";
 "trend" = "Rate history";
 "days" = "D";
 "low" = "Low";
