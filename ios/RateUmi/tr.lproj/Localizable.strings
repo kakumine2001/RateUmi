@@ -7,7 +7,9 @@
 "settings" = "Ayarlar";
 "places" = "Ondalık basamak sayısı";
 "language" = "Dil";
-"rates" = "Avrupa Merkez Bankası günlük referans kurları";
+"rates" = "Günlük referans kurları";
+"searchCurrency" = "Para birimi veya kod ara";
+"noCurrencies" = "Para birimi bulunamadı";
 "note" = "Yalnızca bilgi amaçlıdır. Banka kurları ve ücretleri farklı olabilir.";
 "bundled" = "Yerleşik kurlar";
 "cached" = "Önbellekten";

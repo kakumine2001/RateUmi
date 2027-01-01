@@ -7,7 +7,9 @@
 "settings" = "設定";
 "places" = "小数点以下の桁数";
 "language" = "言語";
-"rates" = "欧州中央銀行の参考レート";
+"rates" = "毎日の参考レート";
+"searchCurrency" = "通貨名またはコードで検索";
+"noCurrencies" = "該当する通貨がありません";
 "note" = "参考値です。実際のレートと手数料は銀行にご確認ください。";
 "bundled" = "初期データ";
 "cached" = "保存済み";

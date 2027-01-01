@@ -46,7 +46,38 @@
       "America/Nome",
       "America/Adak",
       "Pacific/Honolulu",
-      "America/St_Thomas"
+      "America/St_Thomas",
+      "EC",
+      "SV",
+      "TL",
+      "MH",
+      "FM",
+      "PW",
+      "VG",
+      "TC",
+      "IO",
+      "BQ",
+      "UM",
+      "America/Guayaquil",
+      "Pacific/Galapagos",
+      "America/El_Salvador",
+      "Asia/Dili",
+      "Pacific/Majuro",
+      "Pacific/Kwajalein",
+      "Pacific/Chuuk",
+      "Pacific/Pohnpei",
+      "Pacific/Kosrae",
+      "Pacific/Palau",
+      "America/Tortola",
+      "America/Grand_Turk",
+      "Indian/Chagos",
+      "America/Kralendijk",
+      "Pacific/Midway",
+      "Pacific/Wake"
+    ],
+    "en": "United States Dollar",
+    "aliases": [
+      "美金"
     ]
   },
   {
@@ -59,6 +90,12 @@
       "PRC",
       "Asia/Shanghai",
       "Asia/Urumqi"
+    ],
+    "en": "Chinese Renminbi Yuan",
+    "aliases": [
+      "RMB",
+      "元",
+      "中国元"
     ]
   },
   {
@@ -125,8 +162,27 @@
       "Europe/Ljubljana",
       "Europe/Bratislava",
       "Europe/San_Marino",
-      "Europe/Vatican"
-    ]
+      "Europe/Vatican",
+      "AX",
+      "BL",
+      "GF",
+      "GP",
+      "MF",
+      "MQ",
+      "PM",
+      "RE",
+      "YT",
+      "Europe/Mariehamn",
+      "America/St_Barthelemy",
+      "America/Cayenne",
+      "America/Guadeloupe",
+      "America/Marigot",
+      "America/Martinique",
+      "America/Miquelon",
+      "Indian/Reunion",
+      "Indian/Mayotte"
+    ],
+    "en": "Euro"
   },
   {
     "code": "JPY",
@@ -137,6 +193,11 @@
       "JP",
       "Japan",
       "Asia/Tokyo"
+    ],
+    "en": "Japanese Yen",
+    "aliases": [
+      "日币",
+      "円"
     ]
   },
   {
@@ -148,6 +209,10 @@
       "HK",
       "Hongkong",
       "Asia/Hong_Kong"
+    ],
+    "en": "Hong Kong Dollar",
+    "aliases": [
+      "港元"
     ]
   },
   {
@@ -157,13 +222,11 @@
     "zh": "英镑",
     "locations": [
       "GB",
-      "GG",
-      "JE",
-      "IM",
-      "Europe/London",
-      "Europe/Guernsey",
-      "Europe/Isle_of_Man",
-      "Europe/Jersey"
+      "Europe/London"
+    ],
+    "en": "British Pound",
+    "aliases": [
+      "英磅"
     ]
   },
   {
@@ -174,6 +237,10 @@
     "locations": [
       "KR",
       "Asia/Seoul"
+    ],
+    "en": "South Korean Won",
+    "aliases": [
+      "韩币"
     ]
   },
   {
@@ -200,8 +267,17 @@
       "Australia/Eucla",
       "Indian/Cocos",
       "Indian/Christmas",
-      "Pacific/Norfolk"
-    ]
+      "Pacific/Norfolk",
+      "KI",
+      "NR",
+      "TV",
+      "Pacific/Tarawa",
+      "Pacific/Kanton",
+      "Pacific/Kiritimati",
+      "Pacific/Nauru",
+      "Pacific/Funafuti"
+    ],
+    "en": "Australian Dollar"
   },
   {
     "code": "CAD",
@@ -235,6 +311,10 @@
       "America/Fort_Nelson",
       "America/Whitehorse",
       "America/Dawson"
+    ],
+    "en": "Canadian Dollar",
+    "aliases": [
+      "加元"
     ]
   },
   {
@@ -245,6 +325,10 @@
     "locations": [
       "SG",
       "Asia/Singapore"
+    ],
+    "en": "Singapore Dollar",
+    "aliases": [
+      "新币"
     ]
   },
   {
@@ -255,6 +339,10 @@
     "locations": [
       "TH",
       "Asia/Bangkok"
+    ],
+    "en": "Thai Baht",
+    "aliases": [
+      "泰币"
     ]
   },
   {
@@ -267,13 +355,13 @@
       "CK",
       "NU",
       "TK",
-      "NZ",
       "Pacific/Rarotonga",
       "Pacific/Niue",
       "Pacific/Auckland",
       "Pacific/Chatham",
       "Pacific/Fakaofo"
-    ]
+    ],
+    "en": "New Zealand Dollar"
   },
   {
     "code": "CHF",
@@ -285,7 +373,8 @@
       "LI",
       "Europe/Zurich",
       "Europe/Vaduz"
-    ]
+    ],
+    "en": "Swiss Franc"
   },
   {
     "code": "MYR",
@@ -296,6 +385,10 @@
       "MY",
       "Asia/Kuala_Lumpur",
       "Asia/Kuching"
+    ],
+    "en": "Malaysian Ringgit",
+    "aliases": [
+      "马币"
     ]
   },
   {
@@ -306,7 +399,8 @@
     "locations": [
       "PH",
       "Asia/Manila"
-    ]
+    ],
+    "en": "Philippine Peso"
   },
   {
     "code": "INR",
@@ -317,7 +411,8 @@
       "IN",
       "Asia/Calcutta",
       "Asia/Kolkata"
-    ]
+    ],
+    "en": "Indian Rupee"
   },
   {
     "code": "IDR",
@@ -330,6 +425,10 @@
       "Asia/Pontianak",
       "Asia/Makassar",
       "Asia/Jayapura"
+    ],
+    "en": "Indonesian Rupiah",
+    "aliases": [
+      "印尼卢比"
     ]
   },
   {
@@ -347,7 +446,8 @@
       "America/Danmarkshavn",
       "America/Scoresbysund",
       "America/Thule"
-    ]
+    ],
+    "en": "Danish Krone"
   },
   {
     "code": "SEK",
@@ -357,7 +457,8 @@
     "locations": [
       "SE",
       "Europe/Stockholm"
-    ]
+    ],
+    "en": "Swedish Krona"
   },
   {
     "code": "NOK",
@@ -369,7 +470,8 @@
       "SJ",
       "Europe/Oslo",
       "Arctic/Longyearbyen"
-    ]
+    ],
+    "en": "Norwegian Krone"
   },
   {
     "code": "MXN",
@@ -390,7 +492,8 @@
       "America/Bahia_Banderas",
       "America/Hermosillo",
       "America/Tijuana"
-    ]
+    ],
+    "en": "Mexican Peso"
   },
   {
     "code": "BRL",
@@ -415,7 +518,8 @@
       "America/Manaus",
       "America/Eirunepe",
       "America/Rio_Branco"
-    ]
+    ],
+    "en": "Brazilian Real"
   },
   {
     "code": "TRY",
@@ -425,7 +529,8 @@
     "locations": [
       "TR",
       "Europe/Istanbul"
-    ]
+    ],
+    "en": "Turkish Lira"
   },
   {
     "code": "ZAR",
@@ -435,6 +540,1630 @@
     "locations": [
       "ZA",
       "Africa/Johannesburg"
+    ],
+    "en": "South African Rand"
+  },
+  {
+    "code": "AED",
+    "flag": "🇦🇪",
+    "symbol": "د.إ",
+    "zh": "阿联酋迪拉姆",
+    "locations": [
+      "AE",
+      "Asia/Dubai"
+    ],
+    "en": "United Arab Emirates Dirham",
+    "aliases": [
+      "迪拜"
     ]
+  },
+  {
+    "code": "AFN",
+    "flag": "🇦🇫",
+    "symbol": "؋",
+    "zh": "阿富汗尼",
+    "locations": [
+      "AF",
+      "Asia/Kabul"
+    ],
+    "en": "Afghan Afghani"
+  },
+  {
+    "code": "ALL",
+    "flag": "🇦🇱",
+    "symbol": "L",
+    "zh": "阿尔巴尼亚列克",
+    "locations": [
+      "AL",
+      "Europe/Tirane"
+    ],
+    "en": "Albanian Lek"
+  },
+  {
+    "code": "AMD",
+    "flag": "🇦🇲",
+    "symbol": "֏",
+    "zh": "亚美尼亚德拉姆",
+    "locations": [
+      "AM",
+      "Asia/Yerevan"
+    ],
+    "en": "Armenian Dram"
+  },
+  {
+    "code": "ANG",
+    "flag": "🌐",
+    "symbol": "ƒ",
+    "zh": "荷属安的列斯盾",
+    "locations": [],
+    "en": "Netherlands Antillean Guilder"
+  },
+  {
+    "code": "AOA",
+    "flag": "🇦🇴",
+    "symbol": "Kz",
+    "zh": "安哥拉宽扎",
+    "locations": [
+      "AO",
+      "Africa/Luanda"
+    ],
+    "en": "Angolan Kwanza"
+  },
+  {
+    "code": "ARS",
+    "flag": "🇦🇷",
+    "symbol": "$",
+    "zh": "阿根廷比索",
+    "locations": [
+      "AR",
+      "America/Argentina/Buenos_Aires",
+      "America/Argentina/Cordoba",
+      "America/Argentina/Salta",
+      "America/Argentina/Jujuy",
+      "America/Argentina/Tucuman",
+      "America/Argentina/Catamarca",
+      "America/Argentina/La_Rioja",
+      "America/Argentina/San_Juan",
+      "America/Argentina/Mendoza",
+      "America/Argentina/San_Luis",
+      "America/Argentina/Rio_Gallegos",
+      "America/Argentina/Ushuaia"
+    ],
+    "en": "Argentine Peso"
+  },
+  {
+    "code": "AWG",
+    "flag": "🇦🇼",
+    "symbol": "ƒ",
+    "zh": "阿鲁巴弗罗林",
+    "locations": [
+      "AW",
+      "America/Aruba"
+    ],
+    "en": "Aruban Florin"
+  },
+  {
+    "code": "AZN",
+    "flag": "🇦🇿",
+    "symbol": "₼",
+    "zh": "阿塞拜疆马纳特",
+    "locations": [
+      "AZ",
+      "Asia/Baku"
+    ],
+    "en": "Azerbaijani Manat"
+  },
+  {
+    "code": "BAM",
+    "flag": "🇧🇦",
+    "symbol": "КМ",
+    "zh": "波黑可兑换马克",
+    "locations": [
+      "BA",
+      "Europe/Sarajevo"
+    ],
+    "en": "Bosnia and Herzegovina Convertible Mark"
+  },
+  {
+    "code": "BBD",
+    "flag": "🇧🇧",
+    "symbol": "$",
+    "zh": "巴巴多斯元",
+    "locations": [
+      "BB",
+      "America/Barbados"
+    ],
+    "en": "Barbadian Dollar"
+  },
+  {
+    "code": "BDT",
+    "flag": "🇧🇩",
+    "symbol": "৳",
+    "zh": "孟加拉塔卡",
+    "locations": [
+      "BD",
+      "Asia/Dhaka"
+    ],
+    "en": "Bangladeshi Taka"
+  },
+  {
+    "code": "BHD",
+    "flag": "🇧🇭",
+    "symbol": "د.ب",
+    "zh": "巴林第纳尔",
+    "locations": [
+      "BH",
+      "Asia/Bahrain"
+    ],
+    "en": "Bahraini Dinar"
+  },
+  {
+    "code": "BIF",
+    "flag": "🇧🇮",
+    "symbol": "Fr",
+    "zh": "布隆迪法郎",
+    "locations": [
+      "BI",
+      "Africa/Bujumbura"
+    ],
+    "en": "Burundian Franc"
+  },
+  {
+    "code": "BMD",
+    "flag": "🇧🇲",
+    "symbol": "$",
+    "zh": "百慕大元",
+    "locations": [
+      "BM",
+      "Atlantic/Bermuda"
+    ],
+    "en": "Bermudian Dollar"
+  },
+  {
+    "code": "BND",
+    "flag": "🇧🇳",
+    "symbol": "B$",
+    "zh": "文莱元",
+    "locations": [
+      "BN",
+      "Asia/Brunei"
+    ],
+    "en": "Brunei Dollar"
+  },
+  {
+    "code": "BOB",
+    "flag": "🇧🇴",
+    "symbol": "Bs.",
+    "zh": "玻利维亚诺",
+    "locations": [
+      "BO",
+      "America/La_Paz"
+    ],
+    "en": "Bolivian Boliviano"
+  },
+  {
+    "code": "BSD",
+    "flag": "🇧🇸",
+    "symbol": "$",
+    "zh": "巴哈马元",
+    "locations": [
+      "BS",
+      "America/Nassau"
+    ],
+    "en": "Bahamian Dollar"
+  },
+  {
+    "code": "BTN",
+    "flag": "🇧🇹",
+    "symbol": "Nu.",
+    "zh": "不丹努尔特鲁姆",
+    "locations": [
+      "BT",
+      "Asia/Thimphu"
+    ],
+    "en": "Bhutanese Ngultrum"
+  },
+  {
+    "code": "BWP",
+    "flag": "🇧🇼",
+    "symbol": "P",
+    "zh": "博茨瓦纳普拉",
+    "locations": [
+      "BW",
+      "Africa/Gaborone"
+    ],
+    "en": "Botswana Pula"
+  },
+  {
+    "code": "BYN",
+    "flag": "🇧🇾",
+    "symbol": "Br",
+    "zh": "白俄罗斯卢布",
+    "locations": [
+      "BY",
+      "Europe/Minsk"
+    ],
+    "en": "Belarusian Ruble"
+  },
+  {
+    "code": "BZD",
+    "flag": "🇧🇿",
+    "symbol": "$",
+    "zh": "伯利兹元",
+    "locations": [
+      "BZ",
+      "America/Belize"
+    ],
+    "en": "Belize Dollar"
+  },
+  {
+    "code": "CDF",
+    "flag": "🇨🇩",
+    "symbol": "Fr",
+    "zh": "刚果法郎",
+    "locations": [
+      "CD",
+      "Africa/Kinshasa",
+      "Africa/Lubumbashi"
+    ],
+    "en": "Congolese Franc"
+  },
+  {
+    "code": "CLP",
+    "flag": "🇨🇱",
+    "symbol": "$",
+    "zh": "智利比索",
+    "locations": [
+      "CL",
+      "America/Santiago",
+      "America/Coyhaique",
+      "America/Punta_Arenas",
+      "Pacific/Easter"
+    ],
+    "en": "Chilean Peso"
+  },
+  {
+    "code": "CMD",
+    "flag": "🌐",
+    "symbol": "CMD",
+    "zh": "东南非共同市场元",
+    "locations": [],
+    "en": "COMESA Dollar",
+    "ja": "COMESA ドル"
+  },
+  {
+    "code": "CNH",
+    "flag": "🌐",
+    "symbol": "¥",
+    "zh": "离岸人民币",
+    "locations": [],
+    "en": "Chinese Renminbi Yuan Offshore",
+    "ja": "オフショア人民元",
+    "aliases": [
+      "人民币（离岸）"
+    ]
+  },
+  {
+    "code": "COP",
+    "flag": "🇨🇴",
+    "symbol": "$",
+    "zh": "哥伦比亚比索",
+    "locations": [
+      "CO",
+      "America/Bogota"
+    ],
+    "en": "Colombian Peso"
+  },
+  {
+    "code": "CRC",
+    "flag": "🇨🇷",
+    "symbol": "₡",
+    "zh": "哥斯达黎加科朗",
+    "locations": [
+      "CR",
+      "America/Costa_Rica"
+    ],
+    "en": "Costa Rican Colón"
+  },
+  {
+    "code": "CUP",
+    "flag": "🇨🇺",
+    "symbol": "$",
+    "zh": "古巴比索",
+    "locations": [
+      "CU",
+      "America/Havana"
+    ],
+    "en": "Cuban Peso"
+  },
+  {
+    "code": "CVE",
+    "flag": "🇨🇻",
+    "symbol": "$",
+    "zh": "佛得角埃斯库多",
+    "locations": [
+      "CV",
+      "Atlantic/Cape_Verde"
+    ],
+    "en": "Cape Verdean Escudo"
+  },
+  {
+    "code": "CZK",
+    "flag": "🇨🇿",
+    "symbol": "Kč",
+    "zh": "捷克克朗",
+    "locations": [
+      "CZ",
+      "Europe/Prague"
+    ],
+    "en": "Czech Koruna"
+  },
+  {
+    "code": "DJF",
+    "flag": "🇩🇯",
+    "symbol": "Fdj",
+    "zh": "吉布提法郎",
+    "locations": [
+      "DJ",
+      "Africa/Djibouti"
+    ],
+    "en": "Djiboutian Franc"
+  },
+  {
+    "code": "DOP",
+    "flag": "🇩🇴",
+    "symbol": "$",
+    "zh": "多米尼加比索",
+    "locations": [
+      "DO",
+      "America/Santo_Domingo"
+    ],
+    "en": "Dominican Peso"
+  },
+  {
+    "code": "DZD",
+    "flag": "🇩🇿",
+    "symbol": "د.ج",
+    "zh": "阿尔及利亚第纳尔",
+    "locations": [
+      "DZ",
+      "Africa/Algiers"
+    ],
+    "en": "Algerian Dinar"
+  },
+  {
+    "code": "EGP",
+    "flag": "🇪🇬",
+    "symbol": "ج.م",
+    "zh": "埃及镑",
+    "locations": [
+      "EG",
+      "Africa/Cairo"
+    ],
+    "en": "Egyptian Pound"
+  },
+  {
+    "code": "ERN",
+    "flag": "🇪🇷",
+    "symbol": "Nfk",
+    "zh": "厄立特里亚纳克法",
+    "locations": [
+      "ER",
+      "Africa/Asmara"
+    ],
+    "en": "Eritrean Nakfa"
+  },
+  {
+    "code": "ETB",
+    "flag": "🇪🇹",
+    "symbol": "Br",
+    "zh": "埃塞俄比亚比尔",
+    "locations": [
+      "ET",
+      "Africa/Addis_Ababa"
+    ],
+    "en": "Ethiopian Birr"
+  },
+  {
+    "code": "FJD",
+    "flag": "🇫🇯",
+    "symbol": "$",
+    "zh": "斐济元",
+    "locations": [
+      "FJ",
+      "Pacific/Fiji"
+    ],
+    "en": "Fijian Dollar"
+  },
+  {
+    "code": "FKP",
+    "flag": "🇫🇰",
+    "symbol": "£",
+    "zh": "福克兰群岛镑",
+    "locations": [
+      "FK",
+      "Atlantic/Stanley"
+    ],
+    "en": "Falkland Pound"
+  },
+  {
+    "code": "GEL",
+    "flag": "🇬🇪",
+    "symbol": "₾",
+    "zh": "格鲁吉亚拉里",
+    "locations": [
+      "GE",
+      "Asia/Tbilisi"
+    ],
+    "en": "Georgian Lari"
+  },
+  {
+    "code": "GGP",
+    "flag": "🇬🇬",
+    "symbol": "£",
+    "zh": "根西岛镑",
+    "locations": [
+      "GG",
+      "Europe/Guernsey"
+    ],
+    "en": "Guernsey Pound",
+    "ja": "ガーンジー ポンド"
+  },
+  {
+    "code": "GHS",
+    "flag": "🇬🇭",
+    "symbol": "₵",
+    "zh": "加纳塞地",
+    "locations": [
+      "GH",
+      "Africa/Accra"
+    ],
+    "en": "Ghanaian Cedi"
+  },
+  {
+    "code": "GIP",
+    "flag": "🇬🇮",
+    "symbol": "£",
+    "zh": "直布罗陀镑",
+    "locations": [
+      "GI",
+      "Europe/Gibraltar"
+    ],
+    "en": "Gibraltar Pound"
+  },
+  {
+    "code": "GMD",
+    "flag": "🇬🇲",
+    "symbol": "D",
+    "zh": "冈比亚达拉西",
+    "locations": [
+      "GM",
+      "Africa/Banjul"
+    ],
+    "en": "Gambian Dalasi"
+  },
+  {
+    "code": "GNF",
+    "flag": "🇬🇳",
+    "symbol": "Fr",
+    "zh": "几内亚法郎",
+    "locations": [
+      "GN",
+      "Africa/Conakry"
+    ],
+    "en": "Guinean Franc"
+  },
+  {
+    "code": "GTQ",
+    "flag": "🇬🇹",
+    "symbol": "Q",
+    "zh": "危地马拉格查尔",
+    "locations": [
+      "GT",
+      "America/Guatemala"
+    ],
+    "en": "Guatemalan Quetzal"
+  },
+  {
+    "code": "GYD",
+    "flag": "🇬🇾",
+    "symbol": "$",
+    "zh": "圭亚那元",
+    "locations": [
+      "GY",
+      "America/Guyana"
+    ],
+    "en": "Guyanese Dollar"
+  },
+  {
+    "code": "HNL",
+    "flag": "🇭🇳",
+    "symbol": "L",
+    "zh": "洪都拉斯伦皮拉",
+    "locations": [
+      "HN",
+      "America/Tegucigalpa"
+    ],
+    "en": "Honduran Lempira"
+  },
+  {
+    "code": "HTG",
+    "flag": "🇭🇹",
+    "symbol": "G",
+    "zh": "海地古德",
+    "locations": [
+      "HT",
+      "America/Port-au-Prince"
+    ],
+    "en": "Haitian Gourde"
+  },
+  {
+    "code": "HUF",
+    "flag": "🇭🇺",
+    "symbol": "Ft",
+    "zh": "匈牙利福林",
+    "locations": [
+      "HU",
+      "Europe/Budapest"
+    ],
+    "en": "Hungarian Forint"
+  },
+  {
+    "code": "ILS",
+    "flag": "🇮🇱",
+    "symbol": "₪",
+    "zh": "以色列新谢克尔",
+    "locations": [
+      "IL",
+      "PS",
+      "Asia/Jerusalem",
+      "Asia/Gaza",
+      "Asia/Hebron"
+    ],
+    "en": "Israeli New Shekel"
+  },
+  {
+    "code": "IMP",
+    "flag": "🇮🇲",
+    "symbol": "£",
+    "zh": "马恩岛镑",
+    "locations": [
+      "IM",
+      "Europe/Isle_of_Man"
+    ],
+    "en": "Isle of Man Pound",
+    "ja": "マン島 ポンド"
+  },
+  {
+    "code": "IQD",
+    "flag": "🇮🇶",
+    "symbol": "د.ع",
+    "zh": "伊拉克第纳尔",
+    "locations": [
+      "IQ",
+      "Asia/Baghdad"
+    ],
+    "en": "Iraqi Dinar"
+  },
+  {
+    "code": "IRR",
+    "flag": "🇮🇷",
+    "symbol": "IRR",
+    "zh": "伊朗里亚尔",
+    "locations": [
+      "IR",
+      "Asia/Tehran"
+    ],
+    "en": "Iranian Rial"
+  },
+  {
+    "code": "ISK",
+    "flag": "🇮🇸",
+    "symbol": "kr.",
+    "zh": "冰岛克朗",
+    "locations": [
+      "IS",
+      "Atlantic/Reykjavik"
+    ],
+    "en": "Icelandic Króna"
+  },
+  {
+    "code": "JEP",
+    "flag": "🇯🇪",
+    "symbol": "£",
+    "zh": "泽西岛镑",
+    "locations": [
+      "JE",
+      "Europe/Jersey"
+    ],
+    "en": "Jersey Pound",
+    "ja": "ジャージー ポンド"
+  },
+  {
+    "code": "JMD",
+    "flag": "🇯🇲",
+    "symbol": "$",
+    "zh": "牙买加元",
+    "locations": [
+      "JM",
+      "America/Jamaica"
+    ],
+    "en": "Jamaican Dollar"
+  },
+  {
+    "code": "JOD",
+    "flag": "🇯🇴",
+    "symbol": "د.ا",
+    "zh": "约旦第纳尔",
+    "locations": [
+      "JO",
+      "Asia/Amman"
+    ],
+    "en": "Jordanian Dinar"
+  },
+  {
+    "code": "KES",
+    "flag": "🇰🇪",
+    "symbol": "KSh",
+    "zh": "肯尼亚先令",
+    "locations": [
+      "KE",
+      "Africa/Nairobi"
+    ],
+    "en": "Kenyan Shilling"
+  },
+  {
+    "code": "KGS",
+    "flag": "🇰🇬",
+    "symbol": "som",
+    "zh": "吉尔吉斯斯坦索姆",
+    "locations": [
+      "KG",
+      "Asia/Bishkek"
+    ],
+    "en": "Kyrgyzstani Som"
+  },
+  {
+    "code": "KHR",
+    "flag": "🇰🇭",
+    "symbol": "៛",
+    "zh": "柬埔寨瑞尔",
+    "locations": [
+      "KH",
+      "Asia/Phnom_Penh"
+    ],
+    "en": "Cambodian Riel"
+  },
+  {
+    "code": "KMF",
+    "flag": "🇰🇲",
+    "symbol": "Fr",
+    "zh": "科摩罗法郎",
+    "locations": [
+      "KM",
+      "Indian/Comoro"
+    ],
+    "en": "Comorian Franc"
+  },
+  {
+    "code": "KPW",
+    "flag": "🇰🇵",
+    "symbol": "₩",
+    "zh": "朝鲜元",
+    "locations": [
+      "KP",
+      "Asia/Pyongyang"
+    ],
+    "en": "North Korean Won"
+  },
+  {
+    "code": "KWD",
+    "flag": "🇰🇼",
+    "symbol": "د.ك",
+    "zh": "科威特第纳尔",
+    "locations": [
+      "KW",
+      "Asia/Kuwait"
+    ],
+    "en": "Kuwaiti Dinar"
+  },
+  {
+    "code": "KYD",
+    "flag": "🇰🇾",
+    "symbol": "$",
+    "zh": "开曼元",
+    "locations": [
+      "KY",
+      "America/Cayman"
+    ],
+    "en": "Cayman Islands Dollar"
+  },
+  {
+    "code": "KZT",
+    "flag": "🇰🇿",
+    "symbol": "₸",
+    "zh": "哈萨克斯坦坚戈",
+    "locations": [
+      "KZ",
+      "Asia/Almaty",
+      "Asia/Qyzylorda",
+      "Asia/Qostanay",
+      "Asia/Aqtobe",
+      "Asia/Aqtau",
+      "Asia/Atyrau",
+      "Asia/Oral"
+    ],
+    "en": "Kazakhstani Tenge"
+  },
+  {
+    "code": "LAK",
+    "flag": "🇱🇦",
+    "symbol": "₭",
+    "zh": "老挝基普",
+    "locations": [
+      "LA",
+      "Asia/Vientiane"
+    ],
+    "en": "Lao Kip"
+  },
+  {
+    "code": "LBP",
+    "flag": "🇱🇧",
+    "symbol": "ل.ل",
+    "zh": "黎巴嫩镑",
+    "locations": [
+      "LB",
+      "Asia/Beirut"
+    ],
+    "en": "Lebanese Pound"
+  },
+  {
+    "code": "LKR",
+    "flag": "🇱🇰",
+    "symbol": "₨",
+    "zh": "斯里兰卡卢比",
+    "locations": [
+      "LK",
+      "Asia/Colombo"
+    ],
+    "en": "Sri Lankan Rupee"
+  },
+  {
+    "code": "LRD",
+    "flag": "🇱🇷",
+    "symbol": "$",
+    "zh": "利比里亚元",
+    "locations": [
+      "LR",
+      "Africa/Monrovia"
+    ],
+    "en": "Liberian Dollar"
+  },
+  {
+    "code": "LSL",
+    "flag": "🇱🇸",
+    "symbol": "L",
+    "zh": "莱索托洛蒂",
+    "locations": [
+      "LS",
+      "Africa/Maseru"
+    ],
+    "en": "Lesotho Loti"
+  },
+  {
+    "code": "LYD",
+    "flag": "🇱🇾",
+    "symbol": "د.ل",
+    "zh": "利比亚第纳尔",
+    "locations": [
+      "LY",
+      "Africa/Tripoli"
+    ],
+    "en": "Libyan Dinar"
+  },
+  {
+    "code": "MAD",
+    "flag": "🇲🇦",
+    "symbol": "د.م.",
+    "zh": "摩洛哥迪拉姆",
+    "locations": [
+      "MA",
+      "EH",
+      "Africa/Casablanca",
+      "Africa/El_Aaiun"
+    ],
+    "en": "Moroccan Dirham"
+  },
+  {
+    "code": "MDL",
+    "flag": "🇲🇩",
+    "symbol": "L",
+    "zh": "摩尔多瓦列伊",
+    "locations": [
+      "MD",
+      "Europe/Chisinau"
+    ],
+    "en": "Moldovan Leu"
+  },
+  {
+    "code": "MGA",
+    "flag": "🇲🇬",
+    "symbol": "Ar",
+    "zh": "马达加斯加阿里亚里",
+    "locations": [
+      "MG",
+      "Indian/Antananarivo"
+    ],
+    "en": "Malagasy Ariary"
+  },
+  {
+    "code": "MKD",
+    "flag": "🇲🇰",
+    "symbol": "ден",
+    "zh": "北马其顿第纳尔",
+    "locations": [
+      "MK",
+      "Europe/Skopje"
+    ],
+    "en": "Macedonian Denar"
+  },
+  {
+    "code": "MMK",
+    "flag": "🇲🇲",
+    "symbol": "K",
+    "zh": "缅元",
+    "locations": [
+      "MM",
+      "Asia/Yangon"
+    ],
+    "en": "Myanmar Kyat"
+  },
+  {
+    "code": "MNT",
+    "flag": "🇲🇳",
+    "symbol": "₮",
+    "zh": "蒙古图格里克",
+    "locations": [
+      "MN",
+      "Asia/Ulaanbaatar",
+      "Asia/Hovd"
+    ],
+    "en": "Mongolian Tögrög"
+  },
+  {
+    "code": "MOP",
+    "flag": "🇲🇴",
+    "symbol": "MOP",
+    "zh": "澳门币",
+    "locations": [
+      "MO",
+      "Asia/Macau"
+    ],
+    "en": "Macanese Pataca",
+    "aliases": [
+      "澳门元",
+      "澳門幣",
+      "葡币"
+    ]
+  },
+  {
+    "code": "MRU",
+    "flag": "🇲🇷",
+    "symbol": "UM",
+    "zh": "毛里塔尼亚乌吉亚",
+    "locations": [
+      "MR",
+      "Africa/Nouakchott"
+    ],
+    "en": "Mauritanian Ouguiya"
+  },
+  {
+    "code": "MUR",
+    "flag": "🇲🇺",
+    "symbol": "₨",
+    "zh": "毛里求斯卢比",
+    "locations": [
+      "MU",
+      "Indian/Mauritius"
+    ],
+    "en": "Mauritian Rupee"
+  },
+  {
+    "code": "MVR",
+    "flag": "🇲🇻",
+    "symbol": "MVR",
+    "zh": "马尔代夫卢菲亚",
+    "locations": [
+      "MV",
+      "Indian/Maldives"
+    ],
+    "en": "Maldivian Rufiyaa"
+  },
+  {
+    "code": "MWK",
+    "flag": "🇲🇼",
+    "symbol": "MK",
+    "zh": "马拉维克瓦查",
+    "locations": [
+      "MW",
+      "Africa/Blantyre"
+    ],
+    "en": "Malawian Kwacha"
+  },
+  {
+    "code": "MZN",
+    "flag": "🇲🇿",
+    "symbol": "MTn",
+    "zh": "莫桑比克美提卡",
+    "locations": [
+      "MZ",
+      "Africa/Maputo"
+    ],
+    "en": "Mozambican Metical"
+  },
+  {
+    "code": "NAD",
+    "flag": "🇳🇦",
+    "symbol": "$",
+    "zh": "纳米比亚元",
+    "locations": [
+      "NA",
+      "Africa/Windhoek"
+    ],
+    "en": "Namibian Dollar"
+  },
+  {
+    "code": "NGN",
+    "flag": "🇳🇬",
+    "symbol": "₦",
+    "zh": "尼日利亚奈拉",
+    "locations": [
+      "NG",
+      "Africa/Lagos"
+    ],
+    "en": "Nigerian Naira"
+  },
+  {
+    "code": "NIO",
+    "flag": "🇳🇮",
+    "symbol": "C$",
+    "zh": "尼加拉瓜科多巴",
+    "locations": [
+      "NI",
+      "America/Managua"
+    ],
+    "en": "Nicaraguan Córdoba"
+  },
+  {
+    "code": "NPR",
+    "flag": "🇳🇵",
+    "symbol": "Rs.",
+    "zh": "尼泊尔卢比",
+    "locations": [
+      "NP",
+      "Asia/Kathmandu"
+    ],
+    "en": "Nepalese Rupee"
+  },
+  {
+    "code": "OMR",
+    "flag": "🇴🇲",
+    "symbol": "ر.ع.",
+    "zh": "阿曼里亚尔",
+    "locations": [
+      "OM",
+      "Asia/Muscat"
+    ],
+    "en": "Omani Rial"
+  },
+  {
+    "code": "PAB",
+    "flag": "🇵🇦",
+    "symbol": "B/.",
+    "zh": "巴拿马巴波亚",
+    "locations": [
+      "PA",
+      "America/Panama"
+    ],
+    "en": "Panamanian Balboa"
+  },
+  {
+    "code": "PEN",
+    "flag": "🇵🇪",
+    "symbol": "S/",
+    "zh": "秘鲁索尔",
+    "locations": [
+      "PE",
+      "America/Lima"
+    ],
+    "en": "Peruvian Sol"
+  },
+  {
+    "code": "PGK",
+    "flag": "🇵🇬",
+    "symbol": "K",
+    "zh": "巴布亚新几内亚基那",
+    "locations": [
+      "PG",
+      "Pacific/Port_Moresby",
+      "Pacific/Bougainville"
+    ],
+    "en": "Papua New Guinean Kina"
+  },
+  {
+    "code": "PKR",
+    "flag": "🇵🇰",
+    "symbol": "₨",
+    "zh": "巴基斯坦卢比",
+    "locations": [
+      "PK",
+      "Asia/Karachi"
+    ],
+    "en": "Pakistani Rupee"
+  },
+  {
+    "code": "PLN",
+    "flag": "🇵🇱",
+    "symbol": "zł",
+    "zh": "波兰兹罗提",
+    "locations": [
+      "PL",
+      "Europe/Warsaw"
+    ],
+    "en": "Polish Złoty"
+  },
+  {
+    "code": "PYG",
+    "flag": "🇵🇾",
+    "symbol": "₲",
+    "zh": "巴拉圭瓜拉尼",
+    "locations": [
+      "PY",
+      "America/Asuncion"
+    ],
+    "en": "Paraguayan Guaraní"
+  },
+  {
+    "code": "QAR",
+    "flag": "🇶🇦",
+    "symbol": "ر.ق",
+    "zh": "卡塔尔里亚尔",
+    "locations": [
+      "QA",
+      "Asia/Qatar"
+    ],
+    "en": "Qatari Riyal"
+  },
+  {
+    "code": "RON",
+    "flag": "🇷🇴",
+    "symbol": "Lei",
+    "zh": "罗马尼亚列伊",
+    "locations": [
+      "RO",
+      "Europe/Bucharest"
+    ],
+    "en": "Romanian Leu"
+  },
+  {
+    "code": "RSD",
+    "flag": "🇷🇸",
+    "symbol": "RSD",
+    "zh": "塞尔维亚第纳尔",
+    "locations": [
+      "RS",
+      "Europe/Belgrade"
+    ],
+    "en": "Serbian Dinar"
+  },
+  {
+    "code": "RUB",
+    "flag": "🇷🇺",
+    "symbol": "₽",
+    "zh": "俄罗斯卢布",
+    "locations": [
+      "RU",
+      "Europe/Kaliningrad",
+      "Europe/Moscow",
+      "Europe/Kirov",
+      "Europe/Volgograd",
+      "Europe/Astrakhan",
+      "Europe/Saratov",
+      "Europe/Ulyanovsk",
+      "Europe/Samara",
+      "Asia/Yekaterinburg",
+      "Asia/Omsk",
+      "Asia/Novosibirsk",
+      "Asia/Barnaul",
+      "Asia/Tomsk",
+      "Asia/Novokuznetsk",
+      "Asia/Krasnoyarsk",
+      "Asia/Irkutsk",
+      "Asia/Chita",
+      "Asia/Yakutsk",
+      "Asia/Khandyga",
+      "Asia/Vladivostok",
+      "Asia/Ust-Nera",
+      "Asia/Magadan",
+      "Asia/Sakhalin",
+      "Asia/Srednekolymsk",
+      "Asia/Kamchatka",
+      "Asia/Anadyr"
+    ],
+    "en": "Russian Ruble",
+    "aliases": [
+      "卢布"
+    ]
+  },
+  {
+    "code": "RWF",
+    "flag": "🇷🇼",
+    "symbol": "FRw",
+    "zh": "卢旺达法郎",
+    "locations": [
+      "RW",
+      "Africa/Kigali"
+    ],
+    "en": "Rwandan Franc"
+  },
+  {
+    "code": "SAR",
+    "flag": "🇸🇦",
+    "symbol": "ر.س",
+    "zh": "沙特里亚尔",
+    "locations": [
+      "SA",
+      "Asia/Riyadh"
+    ],
+    "en": "Saudi Riyal"
+  },
+  {
+    "code": "SBD",
+    "flag": "🇸🇧",
+    "symbol": "$",
+    "zh": "所罗门群岛元",
+    "locations": [
+      "SB",
+      "Pacific/Guadalcanal"
+    ],
+    "en": "Solomon Islands Dollar"
+  },
+  {
+    "code": "SCR",
+    "flag": "🇸🇨",
+    "symbol": "₨",
+    "zh": "塞舌尔卢比",
+    "locations": [
+      "SC",
+      "Indian/Mahe"
+    ],
+    "en": "Seychellois Rupee"
+  },
+  {
+    "code": "SDG",
+    "flag": "🇸🇩",
+    "symbol": "£",
+    "zh": "苏丹镑",
+    "locations": [
+      "SD",
+      "Africa/Khartoum"
+    ],
+    "en": "Sudanese Pound"
+  },
+  {
+    "code": "SHP",
+    "flag": "🇸🇭",
+    "symbol": "£",
+    "zh": "圣赫勒拿镑",
+    "locations": [
+      "SH",
+      "Atlantic/St_Helena"
+    ],
+    "en": "Saint Helenian Pound"
+  },
+  {
+    "code": "SLE",
+    "flag": "🇸🇱",
+    "symbol": "Le",
+    "zh": "塞拉利昂新利昂",
+    "locations": [
+      "SL",
+      "Africa/Freetown"
+    ],
+    "en": "New Leone",
+    "ja": "シエラレオネ レオン"
+  },
+  {
+    "code": "SOS",
+    "flag": "🇸🇴",
+    "symbol": "Sh",
+    "zh": "索马里先令",
+    "locations": [
+      "SO",
+      "Africa/Mogadishu"
+    ],
+    "en": "Somali Shilling"
+  },
+  {
+    "code": "SRD",
+    "flag": "🇸🇷",
+    "symbol": "$",
+    "zh": "苏里南元",
+    "locations": [
+      "SR",
+      "America/Paramaribo"
+    ],
+    "en": "Surinamese Dollar"
+  },
+  {
+    "code": "SSP",
+    "flag": "🇸🇸",
+    "symbol": "£",
+    "zh": "南苏丹镑",
+    "locations": [
+      "SS",
+      "Africa/Juba"
+    ],
+    "en": "South Sudanese Pound"
+  },
+  {
+    "code": "STN",
+    "flag": "🇸🇹",
+    "symbol": "Db",
+    "zh": "圣多美和普林西比多布拉",
+    "locations": [
+      "ST",
+      "Africa/Sao_Tome"
+    ],
+    "en": "São Tomé and Príncipe Second Dobra"
+  },
+  {
+    "code": "SVC",
+    "flag": "🌐",
+    "symbol": "₡",
+    "zh": "萨尔瓦多科朗",
+    "locations": [],
+    "en": "Salvadoran Colón"
+  },
+  {
+    "code": "SYP",
+    "flag": "🇸🇾",
+    "symbol": "£S",
+    "zh": "叙利亚镑",
+    "locations": [
+      "SY",
+      "Asia/Damascus"
+    ],
+    "en": "Syrian Pound"
+  },
+  {
+    "code": "SZL",
+    "flag": "🇸🇿",
+    "symbol": "E",
+    "zh": "斯威士兰里兰吉尼",
+    "locations": [
+      "SZ",
+      "Africa/Mbabane"
+    ],
+    "en": "Swazi Lilangeni"
+  },
+  {
+    "code": "TJS",
+    "flag": "🇹🇯",
+    "symbol": "ЅМ",
+    "zh": "塔吉克斯坦索莫尼",
+    "locations": [
+      "TJ",
+      "Asia/Dushanbe"
+    ],
+    "en": "Tajikistani Somoni"
+  },
+  {
+    "code": "TMT",
+    "flag": "🇹🇲",
+    "symbol": "m",
+    "zh": "土库曼斯坦马纳特",
+    "locations": [
+      "TM",
+      "Asia/Ashgabat"
+    ],
+    "en": "Turkmenistani Manat"
+  },
+  {
+    "code": "TND",
+    "flag": "🇹🇳",
+    "symbol": "د.ت",
+    "zh": "突尼斯第纳尔",
+    "locations": [
+      "TN",
+      "Africa/Tunis"
+    ],
+    "en": "Tunisian Dinar"
+  },
+  {
+    "code": "TOP",
+    "flag": "🇹🇴",
+    "symbol": "T$",
+    "zh": "汤加潘加",
+    "locations": [
+      "TO",
+      "Pacific/Tongatapu"
+    ],
+    "en": "Tongan Paʻanga"
+  },
+  {
+    "code": "TTD",
+    "flag": "🇹🇹",
+    "symbol": "$",
+    "zh": "特立尼达和多巴哥元",
+    "locations": [
+      "TT",
+      "America/Port_of_Spain"
+    ],
+    "en": "Trinidad and Tobago Dollar"
+  },
+  {
+    "code": "TWD",
+    "flag": "🇹🇼",
+    "symbol": "NT$",
+    "zh": "新台币",
+    "locations": [
+      "TW",
+      "Asia/Taipei"
+    ],
+    "en": "New Taiwan Dollar",
+    "aliases": [
+      "台币",
+      "台幣",
+      "新臺幣"
+    ]
+  },
+  {
+    "code": "TZS",
+    "flag": "🇹🇿",
+    "symbol": "Sh",
+    "zh": "坦桑尼亚先令",
+    "locations": [
+      "TZ",
+      "Africa/Dar_es_Salaam"
+    ],
+    "en": "Tanzanian Shilling"
+  },
+  {
+    "code": "UAH",
+    "flag": "🇺🇦",
+    "symbol": "₴",
+    "zh": "乌克兰格里夫纳",
+    "locations": [
+      "UA",
+      "Europe/Simferopol",
+      "Europe/Kyiv"
+    ],
+    "en": "Ukrainian Hryvnia"
+  },
+  {
+    "code": "UGX",
+    "flag": "🇺🇬",
+    "symbol": "USh",
+    "zh": "乌干达先令",
+    "locations": [
+      "UG",
+      "Africa/Kampala"
+    ],
+    "en": "Ugandan Shilling"
+  },
+  {
+    "code": "UYU",
+    "flag": "🇺🇾",
+    "symbol": "$U",
+    "zh": "乌拉圭比索",
+    "locations": [
+      "UY",
+      "America/Montevideo"
+    ],
+    "en": "Uruguayan Peso"
+  },
+  {
+    "code": "UZS",
+    "flag": "🇺🇿",
+    "symbol": "so'm",
+    "zh": "乌兹别克斯坦苏姆",
+    "locations": [
+      "UZ",
+      "Asia/Samarkand",
+      "Asia/Tashkent"
+    ],
+    "en": "Uzbekistan Som"
+  },
+  {
+    "code": "VES",
+    "flag": "🇻🇪",
+    "symbol": "Bs",
+    "zh": "委内瑞拉玻利瓦尔",
+    "locations": [
+      "VE",
+      "America/Caracas"
+    ],
+    "en": "Venezuelan Bolívar Soberano"
+  },
+  {
+    "code": "VND",
+    "flag": "🇻🇳",
+    "symbol": "₫",
+    "zh": "越南盾",
+    "locations": [
+      "VN",
+      "Asia/Ho_Chi_Minh"
+    ],
+    "en": "Vietnamese Đồng",
+    "aliases": [
+      "越南币"
+    ]
+  },
+  {
+    "code": "VUV",
+    "flag": "🇻🇺",
+    "symbol": "Vt",
+    "zh": "瓦努阿图瓦图",
+    "locations": [
+      "VU",
+      "Pacific/Efate"
+    ],
+    "en": "Vanuatu Vatu"
+  },
+  {
+    "code": "WST",
+    "flag": "🇼🇸",
+    "symbol": "T",
+    "zh": "萨摩亚塔拉",
+    "locations": [
+      "WS",
+      "Pacific/Apia"
+    ],
+    "en": "Samoan Tala"
+  },
+  {
+    "code": "XAF",
+    "flag": "🌐",
+    "symbol": "FCFA",
+    "zh": "中非法郎",
+    "locations": [
+      "CM",
+      "CF",
+      "CG",
+      "GA",
+      "GQ",
+      "TD",
+      "Africa/Douala",
+      "Africa/Bangui",
+      "Africa/Brazzaville",
+      "Africa/Libreville",
+      "Africa/Malabo",
+      "Africa/Ndjamena"
+    ],
+    "en": "Central African CFA Franc"
+  },
+  {
+    "code": "XCD",
+    "flag": "🌐",
+    "symbol": "EC$",
+    "zh": "东加勒比元",
+    "locations": [
+      "AG",
+      "AI",
+      "DM",
+      "GD",
+      "KN",
+      "LC",
+      "MS",
+      "VC",
+      "America/Antigua",
+      "America/Anguilla",
+      "America/Dominica",
+      "America/Grenada",
+      "America/St_Kitts",
+      "America/St_Lucia",
+      "America/Montserrat",
+      "America/St_Vincent"
+    ],
+    "en": "East Caribbean Dollar"
+  },
+  {
+    "code": "XCG",
+    "flag": "🌐",
+    "symbol": "Cg",
+    "zh": "加勒比盾",
+    "locations": [
+      "CW",
+      "SX",
+      "America/Curacao",
+      "America/Lower_Princes"
+    ],
+    "en": "Caribbean Guilder",
+    "ja": "カリブ ギルダー"
+  },
+  {
+    "code": "XDR",
+    "flag": "🌐",
+    "symbol": "SDR",
+    "zh": "特别提款权",
+    "locations": [],
+    "en": "Special Drawing Rights"
+  },
+  {
+    "code": "XOF",
+    "flag": "🌐",
+    "symbol": "FCFA",
+    "zh": "西非法郎",
+    "locations": [
+      "BJ",
+      "BF",
+      "CI",
+      "GW",
+      "ML",
+      "NE",
+      "SN",
+      "TG",
+      "Africa/Porto-Novo",
+      "Africa/Ouagadougou",
+      "Africa/Abidjan",
+      "Africa/Bissau",
+      "Africa/Bamako",
+      "Africa/Niamey",
+      "Africa/Dakar",
+      "Africa/Lome"
+    ],
+    "en": "West African CFA Franc"
+  },
+  {
+    "code": "XPF",
+    "flag": "🌐",
+    "symbol": "F",
+    "zh": "太平洋法郎",
+    "locations": [
+      "PF",
+      "NC",
+      "WF",
+      "Pacific/Tahiti",
+      "Pacific/Marquesas",
+      "Pacific/Gambier",
+      "Pacific/Noumea",
+      "Pacific/Wallis"
+    ],
+    "en": "CFP Franc"
+  },
+  {
+    "code": "YER",
+    "flag": "🇾🇪",
+    "symbol": "YR",
+    "zh": "也门里亚尔",
+    "locations": [
+      "YE",
+      "Asia/Aden"
+    ],
+    "en": "Yemeni Rial"
+  },
+  {
+    "code": "ZMW",
+    "flag": "🇿🇲",
+    "symbol": "K",
+    "zh": "赞比亚克瓦查",
+    "locations": [
+      "ZM",
+      "Africa/Lusaka"
+    ],
+    "en": "Zambian Kwacha"
+  },
+  {
+    "code": "ZWG",
+    "flag": "🇿🇼",
+    "symbol": "ZiG",
+    "zh": "津巴布韦金元",
+    "locations": [
+      "ZW",
+      "Africa/Harare"
+    ],
+    "en": "Zimbabwe Gold",
+    "ja": "ジンバブエ ゴールド"
   }
 ]

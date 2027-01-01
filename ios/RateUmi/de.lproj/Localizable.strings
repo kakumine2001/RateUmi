@@ -7,7 +7,9 @@
 "settings" = "Einstellungen";
 "places" = "Nachkommastellen";
 "language" = "Sprache";
-"rates" = "Tägliche Referenzkurse der EZB";
+"rates" = "Tägliche Referenzkurse";
+"searchCurrency" = "Währung oder Code suchen";
+"noCurrencies" = "Keine Währungen gefunden";
 "note" = "Nur zur Orientierung. Wechselkurse und Gebühren der Banken können abweichen.";
 "bundled" = "Mitgelieferte Kurse";
 "cached" = "Im Cache";

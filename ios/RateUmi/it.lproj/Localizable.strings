@@ -7,7 +7,9 @@
 "settings" = "Impostazioni";
 "places" = "Cifre decimali";
 "language" = "Lingua";
-"rates" = "Tassi di riferimento giornalieri della BCE";
+"rates" = "Tassi di riferimento giornalieri";
+"searchCurrency" = "Cerca valuta o codice";
+"noCurrencies" = "Nessuna valuta trovata";
 "note" = "Solo a titolo indicativo. I tassi e le commissioni bancarie possono variare.";
 "bundled" = "Tassi inclusi";
 "cached" = "In cache";

@@ -7,7 +7,9 @@
 "settings" = "Ustawienia";
 "places" = "Miejsca po przecinku";
 "language" = "Język";
-"rates" = "Dzienne kursy referencyjne EBC";
+"rates" = "Dzienne kursy referencyjne";
+"searchCurrency" = "Szukaj waluty lub kodu";
+"noCurrencies" = "Nie znaleziono walut";
 "note" = "Kursy mają charakter orientacyjny. Kursy i opłaty bankowe mogą się różnić.";
 "bundled" = "Wbudowane kursy";
 "cached" = "W pamięci podręcznej";

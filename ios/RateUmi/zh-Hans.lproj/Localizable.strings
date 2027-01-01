@@ -7,7 +7,9 @@
 "settings" = "设置";
 "places" = "结果小数位数";
 "language" = "语言";
-"rates" = "欧洲央行每日参考汇率";
+"rates" = "每日参考汇率";
+"searchCurrency" = "搜索币种或代码";
+"noCurrencies" = "未找到匹配的币种";
 "note" = "仅供参考，实际汇率及手续费以银行报价为准。";
 "bundled" = "内置数据";
 "cached" = "本地缓存";

@@ -7,7 +7,9 @@
 "settings" = "Nastavenia";
 "places" = "Počet desatinných miest";
 "language" = "Jazyk";
-"rates" = "Denné referenčné kurzy ECB";
+"rates" = "Denné referenčné kurzy";
+"searchCurrency" = "Hľadať menu alebo kód";
+"noCurrencies" = "Nenašli sa žiadne meny";
 "note" = "Len na orientáciu. Kurzy a poplatky bánk sa môžu líšiť.";
 "bundled" = "Vstavané kurzy";
 "cached" = "Vo vyrovnávacej pamäti";

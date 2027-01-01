@@ -7,7 +7,9 @@
 "settings" = "設定";
 "places" = "小數位數";
 "language" = "語言";
-"rates" = "歐洲央行每日參考匯率";
+"rates" = "每日參考匯率";
+"searchCurrency" = "搜尋幣別或代碼";
+"noCurrencies" = "找不到符合的幣別";
 "note" = "僅供參考，實際匯率及手續費以銀行報價為準。";
 "bundled" = "內建匯率";
 "cached" = "已快取";

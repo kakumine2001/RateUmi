@@ -7,7 +7,9 @@
 "settings" = "Pengaturan";
 "places" = "Jumlah angka desimal";
 "language" = "Bahasa";
-"rates" = "Kurs acuan harian Bank Sentral Eropa";
+"rates" = "Kurs acuan harian";
+"searchCurrency" = "Cari mata uang atau kode";
+"noCurrencies" = "Mata uang tidak ditemukan";
 "note" = "Hanya sebagai acuan. Kurs dan biaya bank dapat berbeda.";
 "bundled" = "Kurs bawaan";
 "cached" = "Dalam cache";

@@ -7,7 +7,9 @@
 "settings" = "Cài đặt";
 "places" = "Số chữ số thập phân";
 "language" = "Ngôn ngữ";
-"rates" = "Tỷ giá tham chiếu hằng ngày của ECB";
+"rates" = "Tỷ giá tham chiếu hằng ngày";
+"searchCurrency" = "Tìm tên hoặc mã tiền tệ";
+"noCurrencies" = "Không tìm thấy loại tiền tệ nào";
 "note" = "Chỉ để tham khảo. Tỷ giá và phí của ngân hàng có thể khác.";
 "bundled" = "Tỷ giá có sẵn";
 "cached" = "Đã lưu tạm";

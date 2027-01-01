@@ -7,7 +7,9 @@
 "settings" = "Tetapan";
 "places" = "Tempat perpuluhan";
 "language" = "Bahasa";
-"rates" = "Kadar rujukan harian Bank Pusat Eropah";
+"rates" = "Kadar rujukan harian";
+"searchCurrency" = "Cari mata wang atau kod";
+"noCurrencies" = "Tiada mata wang ditemui";
 "note" = "Untuk rujukan sahaja. Kadar dan fi bank mungkin berbeza.";
 "bundled" = "Kadar terbina dalam";
 "cached" = "Dalam cache";

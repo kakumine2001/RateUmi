@@ -7,7 +7,9 @@
 "settings" = "Instellingen";
 "places" = "Decimalen";
 "language" = "Taal";
-"rates" = "Dagelijkse referentiekoersen van de ECB";
+"rates" = "Dagelijkse referentiekoersen";
+"searchCurrency" = "Zoek valuta of code";
+"noCurrencies" = "Geen valuta’s gevonden";
 "note" = "Alleen ter indicatie. Wisselkoersen en bankkosten kunnen afwijken.";
 "bundled" = "Meegeleverde koersen";
 "cached" = "In cache";

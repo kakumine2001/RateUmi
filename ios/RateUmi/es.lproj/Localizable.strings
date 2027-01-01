@@ -7,7 +7,9 @@
 "settings" = "Ajustes";
 "places" = "Decimales";
 "language" = "Idioma";
-"rates" = "Tipos de cambio de referencia diarios del BCE";
+"rates" = "Tipos de cambio de referencia diarios";
+"searchCurrency" = "Buscar por moneda o código";
+"noCurrencies" = "No se encontraron monedas";
 "note" = "Solo a título orientativo. Los tipos de cambio y las comisiones bancarias pueden variar.";
 "bundled" = "Tipos incluidos";
 "cached" = "En caché";

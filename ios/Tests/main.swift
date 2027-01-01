@@ -4,19 +4,41 @@ let root = URL(fileURLWithPath: "ios/RateUmi")
 let list = try JSONDecoder().decode(
   [Currency].self, from: Data(contentsOf: root.appendingPathComponent("Currencies.json")))
 let codes = list.map(\.code)
-precondition(Set(codes).count == 24)
+precondition(codes.count == 161 && Set(codes).count == codes.count)
+let zh = Locale(identifier: "zh-Hans")
+let ja = Locale(identifier: "ja")
+for item in list {
+  precondition(item.code.count == 3 && !item.flag.isEmpty && !item.symbol.isEmpty)
+  for locale in [zh, ja, Locale(identifier: "en")] {
+    precondition(!item.name(in: locale).isEmpty && item.name(in: locale) != item.code)
+    precondition(item.matches(item.code.lowercased(), in: locale))
+  }
+}
+func currency(_ code: String) -> Currency { list.first { $0.code == code }! }
+precondition(currency("TWD").matches(" 台币 ", in: zh))
+precondition(currency("VND").matches("ベトナム", in: ja))
+precondition(currency("AED").matches("dirham", in: zh))
+precondition(currency("EUR").matches("德国", in: zh))
+precondition(currency("USD").matches("美金", in: zh))
+precondition(!currency("JPY").matches("xyz", in: zh))
+precondition(Currency.pair(list, zone: "Asia/Taipei") == ["USD", "TWD"])
+precondition(Currency.pair(list, zone: "Asia/Dubai") == ["USD", "AED"])
+precondition(Currency.pair(list, zone: "Asia/Ho_Chi_Minh") == ["USD", "VND"])
+precondition(Currency.pair(list, zone: "unknown", region: "SN") == ["USD", "XOF"])
 precondition(Currency.pair(list, zone: "Asia/Shanghai") == ["USD", "CNY"])
 precondition(Currency.pair(list, zone: "Asia/Tokyo") == ["USD", "JPY"])
-let table = try Table(Data(contentsOf: root.appendingPathComponent("Rates.json")), codes: codes)
+let history = try Table(Data(contentsOf: root.appendingPathComponent("Rates.json")), codes: codes)
 precondition((try? Table(Data(#"{"base":"USD","rates":{}}"#.utf8), codes: codes)) == nil)
 for source in codes {
   for dest in codes {
+    let table = history.selecting([source, dest])
     for period in [7, 30, 90] {
       let points = table.series(from: source, to: dest, period: period)
       precondition(points.count > 1 && points.last!.id == table.latest.key)
       precondition(
         points.first!.date >= table.latest.date.addingTimeInterval(Double(-86400 * period)))
-      let amount = points.last!.rate * 1000
+      let amount = table.convert(1000, from: source, to: dest)
+      precondition(points.last!.rate == table.convert(1, from: source, to: dest))
       var expected = 1000 * table.latest.prices[dest]! / table.latest.prices[source]!
       var rounded = Decimal()
       NSDecimalRound(&rounded, &expected, 6, .plain)
@@ -34,6 +56,7 @@ for (raw, expected) in [
   precondition(Money.clean(raw) == expected)
 }
 precondition(Money.format(Decimal(string: "0.000051")!, 2) == "0.0001")
+let table = history.selecting(["USD", "JPY", "EUR"])
 var wallet = Wallet(pair: ["USD", "JPY"])
 for _ in 0..<50 {
   wallet.activate("JPY", table: table)
@@ -53,10 +76,69 @@ for i in 0..<50 {
 }
 let restored = try JSONDecoder().decode(Wallet.self, from: JSONEncoder().encode(wallet))
 precondition(restored.records.count == 40 && restored.cards == wallet.cards)
+// A weekend can have USD and VND, but no KWD. All visible cards need the same date.
+let fixtureCodes = ["EUR", "USD", "KWD", "VND"]
+let iso = Table.iso()
+let now = iso.date(from: "2026-07-31")!
+var fixture = [[String: Any]]()
+for day in 1...31 {
+  for (code, price) in ["USD": 1.1, "KWD": 0.33, "VND": 27500, "BTC": 0.01] {
+    if day == 31 && code == "KWD" { continue }
+    fixture.append(["date": String(format: "2026-07-%02d", day),
+                    "base": "EUR", "quote": code, "rate": price])
+  }
+}
+let sample = try JSONSerialization.data(withJSONObject: fixture)
+let old = try JSONSerialization.data(withJSONObject: [
+  "base": "EUR", "rates": Dictionary(uniqueKeysWithValues: (1...20).map {
+    (String(format: "2026-07-%02d", $0), ["EUR": 1, "USD": 1.2, "KWD": 0.38, "VND": 28000])
+  })
+])
+let previous = try Table(old, codes: fixtureCodes)
+let updated = try previous.updating(sample, codes: Set(fixtureCodes), now: now)
+let cached = try Table(updated.encoded(), codes: fixtureCodes)
+precondition(cached.latest.key == "2026-07-30" && cached.latest.prices["BTC"] == nil)
+precondition(cached.selecting(["USD", "VND"]).latest.key == "2026-07-31")
+precondition(cached.selecting(["USD", "KWD", "VND"]).latest.key == "2026-07-30")
+precondition(cached.convert(10, from: "USD", to: "VND") == 250000)
+precondition(cached.series(from: "KWD", to: "VND", period: 7).last?.id == cached.latest.key)
+precondition((try? previous.updating(sample, codes: Set(fixtureCodes),
+                                   now: now.addingTimeInterval(10 * 86400))) == nil)
+precondition((try? cached.updating(sample, codes: Set(fixtureCodes),
+                                 now: now.addingTimeInterval(-86400))) == nil)
+for row in [
+  ["date": "2026-07-31", "base": "USD", "quote": "KWD", "rate": 0.33],
+  ["date": "2026-07-31", "base": "EUR", "quote": "KWD", "rate": 0.0],
+  fixture[0],
+] {
+  let bad = try JSONSerialization.data(withJSONObject: fixture + [row])
+  precondition((try? previous.updating(bad, codes: Set(fixtureCodes), now: now)) == nil)
+}
+// If one feed disappears, new rates still work, and the old card retains its dated quote.
+let later = iso.date(from: "2026-12-31")!
+let partial = try JSONSerialization.data(withJSONObject: fixture.compactMap { row -> [String: Any]? in
+  guard row["quote"] as? String != "KWD", let date = row["date"] as? String else { return nil }
+  var copy = row
+  copy["date"] = date.replacingOccurrences(of: "-07-", with: "-12-")
+  return copy
+})
+let missing = try cached.updating(partial, codes: Set(fixtureCodes), now: later)
+precondition(missing.selecting(["KWD", "VND"]).latest.key == "2026-07-30")
+precondition(missing.selecting(["USD", "VND"]).latest.key == "2026-12-31")
+let nextLaunch = try Table(missing.encoded(), codes: fixtureCodes)
+precondition(nextLaunch.latest.key == missing.latest.key)
+let tiny = history.convert(Decimal(string: "0.00000001")!, from: "IRR", to: "KWD")
+precondition(Decimal(string: Money.format(tiny, 2))! > 0)
+var expanded = Wallet(pair: ["VND", "TWD"])
+expanded.set("MOP", replacing: nil)
+expanded.activate("TWD", table: history)
+expanded.record(history)
+let decoded = try JSONDecoder().decode(Wallet.self, from: JSONEncoder().encode(expanded))
+precondition(decoded.cards == expanded.cards && decoded.records == expanded.records)
 if CommandLine.arguments.count > 1 {
-  let live = try Table(
-    Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])), codes: codes)
-  precondition(live.days.count >= 20)
+  let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
+  let live = try history.updating(data, codes: Set(codes), now: Date())
+  precondition(live.latest.prices.count == codes.count && live.days.count >= 90)
 }
 
 // Keep every language selectable offline, with the same UI and VoiceOver strings.
