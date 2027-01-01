@@ -41,9 +41,7 @@ final class Store {
     } else {
       wallet = Wallet(pair: Currency.pair(list))
     }
-    if let cached = try? Table(Data(contentsOf: cache), codes: codes),
-      cached.days.last!.key >= history.days.last!.key, cached.latest.key >= history.latest.key
-    {
+    if let cached = try? history.restoring(Data(contentsOf: cache), codes: codes, now: Date()) {
       history = cached
       status = "cached"
     }
@@ -70,7 +68,7 @@ final class Store {
     guard !busy else { return }
     let defaults = UserDefaults.standard
     if !force, status != "bundled",
-      let checked = defaults.object(forKey: "checked") as? Date,
+      let checked = defaults.object(forKey: "checkedV2") as? Date,
       (0..<3600).contains(Date().timeIntervalSince(checked))
     {
       return
@@ -95,7 +93,7 @@ final class Store {
         try next.encoded().write(to: file, options: .atomic)
         return next
       }.value
-      defaults.set(Date(), forKey: "checked")
+      defaults.set(Date(), forKey: "checkedV2")
       status = "synced"
       failed = false
     } catch { failed = true }

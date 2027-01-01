@@ -73,7 +73,8 @@
       "Indian/Chagos",
       "America/Kralendijk",
       "Pacific/Midway",
-      "Pacific/Wake"
+      "Pacific/Wake",
+      "DG"
     ],
     "en": "United States Dollar",
     "aliases": [
@@ -180,7 +181,12 @@
       "America/Martinique",
       "America/Miquelon",
       "Indian/Reunion",
-      "Indian/Mayotte"
+      "Indian/Mayotte",
+      "TF",
+      "Indian/Kerguelen",
+      "IC",
+      "EA",
+      "EU"
     ],
     "en": "Euro"
   },
@@ -222,7 +228,9 @@
     "zh": "英镑",
     "locations": [
       "GB",
-      "Europe/London"
+      "Europe/London",
+      "GS",
+      "Atlantic/South_Georgia"
     ],
     "en": "British Pound",
     "aliases": [
@@ -275,7 +283,8 @@
       "Pacific/Kanton",
       "Pacific/Kiritimati",
       "Pacific/Nauru",
-      "Pacific/Funafuti"
+      "Pacific/Funafuti",
+      "HM"
     ],
     "en": "Australian Dollar"
   },
@@ -359,7 +368,9 @@
       "Pacific/Niue",
       "Pacific/Auckland",
       "Pacific/Chatham",
-      "Pacific/Fakaofo"
+      "Pacific/Fakaofo",
+      "PN",
+      "Pacific/Pitcairn"
     ],
     "en": "New Zealand Dollar"
   },
@@ -469,7 +480,8 @@
       "NO",
       "SJ",
       "Europe/Oslo",
-      "Arctic/Longyearbyen"
+      "Arctic/Longyearbyen",
+      "BV"
     ],
     "en": "Norwegian Krone"
   },
@@ -627,7 +639,8 @@
       "America/Argentina/Mendoza",
       "America/Argentina/San_Luis",
       "America/Argentina/Rio_Gallegos",
-      "America/Argentina/Ushuaia"
+      "America/Argentina/Ushuaia",
+      "America/Buenos_Aires"
     ],
     "en": "Argentine Peso"
   },
@@ -1414,7 +1427,8 @@
     "zh": "缅元",
     "locations": [
       "MM",
-      "Asia/Yangon"
+      "Asia/Yangon",
+      "Asia/Rangoon"
     ],
     "en": "Myanmar Kyat"
   },
@@ -1437,7 +1451,8 @@
     "zh": "澳门币",
     "locations": [
       "MO",
-      "Asia/Macau"
+      "Asia/Macau",
+      "Asia/Macao"
     ],
     "en": "Macanese Pataca",
     "aliases": [
@@ -1541,7 +1556,8 @@
     "zh": "尼泊尔卢比",
     "locations": [
       "NP",
-      "Asia/Kathmandu"
+      "Asia/Kathmandu",
+      "Asia/Katmandu"
     ],
     "en": "Nepalese Rupee"
   },
@@ -1757,7 +1773,8 @@
     "zh": "圣赫勒拿镑",
     "locations": [
       "SH",
-      "Atlantic/St_Helena"
+      "Atlantic/St_Helena",
+      "AC"
     ],
     "en": "Saint Helenian Pound"
   },
@@ -1819,7 +1836,7 @@
   },
   {
     "code": "SVC",
-    "flag": "🌐",
+    "flag": "🇸🇻",
     "symbol": "₡",
     "zh": "萨尔瓦多科朗",
     "locations": [],
@@ -1937,7 +1954,8 @@
     "locations": [
       "UA",
       "Europe/Simferopol",
-      "Europe/Kyiv"
+      "Europe/Kyiv",
+      "Europe/Kiev"
     ],
     "en": "Ukrainian Hryvnia"
   },
@@ -1993,7 +2011,8 @@
     "zh": "越南盾",
     "locations": [
       "VN",
-      "Asia/Ho_Chi_Minh"
+      "Asia/Ho_Chi_Minh",
+      "Asia/Saigon"
     ],
     "en": "Vietnamese Đồng",
     "aliases": [

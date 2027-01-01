@@ -112,6 +112,30 @@ struct Table {
     return try JSONEncoder().encode(Response(base: "EUR", rates: rates))
   }
 
+  // v1 cache files contain ECB quotes without an explicit EUR leg. Preserve newer
+  // trading days on an offline upgrade, keeping the bundled cross rates intact.
+  func restoring(_ data: Data, codes: [String], now: Date) throws -> Table {
+    let response = try JSONDecoder().decode(Response.self, from: data)
+    guard response.base == "EUR" else { throw CocoaError(.fileReadCorruptFile) }
+    let today = Self.iso().string(from: now)
+    var rates = response.rates.filter { $0.key <= today }
+    if rates.values.allSatisfy({ $0["EUR"] == nil }) {
+      let available = Set(codes)
+      rates = rates.filter { $0.key > days.last!.key && $0.value["USD"] != nil }
+      guard !rates.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+      for key in rates.keys {
+        rates[key] = rates[key]?.filter { available.contains($0.key) }
+        rates[key]?["EUR"] = 1
+      }
+      for day in days { rates[day.key] = day.prices }
+    }
+    let cached = try Table(rates: rates, codes: Set(codes))
+    guard cached.days.last!.key >= days.last!.key, cached.latest.key >= latest.key else {
+      throw CocoaError(.fileReadCorruptFile)
+    }
+    return cached
+  }
+
   func updating(_ data: Data, codes: Set<String>, now: Date) throws -> Table {
     let rows = try JSONDecoder().decode([Row].self, from: data)
     let iso = Self.iso()

@@ -96,7 +96,12 @@ let old = try JSONSerialization.data(withJSONObject: [
 ])
 let previous = try Table(old, codes: fixtureCodes)
 let updated = try previous.updating(sample, codes: Set(fixtureCodes), now: now)
-let cached = try Table(updated.encoded(), codes: fixtureCodes)
+let cached = try previous.restoring(updated.encoded(), codes: fixtureCodes, now: now)
+let legacyRates = Data(#"{"base":"EUR","rates":{"2026-07-21":{"USD":1.23,"JPY":120}}}"#.utf8)
+let migrated = try previous.restoring(legacyRates, codes: fixtureCodes, now: now)
+precondition(migrated.selecting(["USD", "EUR"]).latest.key == "2026-07-21")
+precondition(migrated.selecting(["USD", "KWD"]).latest.key == "2026-07-20")
+precondition((try? cached.restoring(old, codes: fixtureCodes, now: now)) == nil)
 precondition(cached.latest.key == "2026-07-30" && cached.latest.prices["BTC"] == nil)
 precondition(cached.selecting(["USD", "VND"]).latest.key == "2026-07-31")
 precondition(cached.selecting(["USD", "KWD", "VND"]).latest.key == "2026-07-30")
@@ -137,6 +142,9 @@ let decoded = try JSONDecoder().decode(Wallet.self, from: JSONEncoder().encode(e
 precondition(decoded.cards == expanded.cards && decoded.records == expanded.records)
 if CommandLine.arguments.count > 1 {
   let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
+  let rows = try JSONSerialization.jsonObject(with: data) as! [[String: Any]]
+  let reported = Set(rows.compactMap { $0["quote"] as? String }).union(["EUR"])
+  precondition(Set(codes).isSubset(of: reported))
   let live = try history.updating(data, codes: Set(codes), now: Date())
   precondition(live.latest.prices.count == codes.count && live.days.count >= 90)
 }
