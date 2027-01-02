@@ -17,6 +17,9 @@ for item in list {
 func currency(_ code: String) -> Currency { list.first { $0.code == code }! }
 precondition(currency("TWD").matches(" 台币 ", in: zh))
 precondition(currency("VND").matches("ベトナム", in: ja))
+for locale in [zh, ja, Locale(identifier: "en")] {
+  precondition(list.filter { $0.matches("Vietnamese dong", in: locale) }.map(\.code) == ["VND"])
+}
 precondition(currency("AED").matches("dirham", in: zh))
 precondition(currency("EUR").matches("德国", in: zh))
 precondition(currency("USD").matches("美金", in: zh))
@@ -114,7 +117,7 @@ precondition((try? cached.updating(sample, codes: Set(fixtureCodes),
 for row in [
   ["date": "2026-07-31", "base": "USD", "quote": "KWD", "rate": 0.33],
   ["date": "2026-07-31", "base": "EUR", "quote": "KWD", "rate": 0.0],
-  fixture[0],
+  fixture.first { $0["quote"] as? String == "USD" }!,
 ] {
   let bad = try JSONSerialization.data(withJSONObject: fixture + [row])
   precondition((try? previous.updating(bad, codes: Set(fixtureCodes), now: now)) == nil)
