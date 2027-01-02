@@ -85,10 +85,11 @@ let iso = Table.iso()
 let now = iso.date(from: "2026-07-31")!
 var fixture = [[String: Any]]()
 for day in 1...31 {
-  for (code, price) in ["USD": 1.1, "KWD": 0.33, "VND": 27500, "BTC": 0.01] {
+  // Avoid the platform-dependent JSON rendering of binary floating-point literals.
+  for (code, price) in ["USD": "1.1", "KWD": "0.33", "VND": "27500", "BTC": "0.01"] {
     if day == 31 && code == "KWD" { continue }
     fixture.append(["date": String(format: "2026-07-%02d", day),
-                    "base": "EUR", "quote": code, "rate": price])
+                    "base": "EUR", "quote": code, "rate": NSDecimalNumber(string: price)])
   }
 }
 let sample = try JSONSerialization.data(withJSONObject: fixture)
@@ -99,6 +100,7 @@ let old = try JSONSerialization.data(withJSONObject: [
 ])
 let previous = try Table(old, codes: fixtureCodes)
 let updated = try previous.updating(sample, codes: Set(fixtureCodes), now: now)
+precondition(updated.latest.prices["USD"] == Decimal(string: "1.1"))
 let cached = try previous.restoring(updated.encoded(), codes: fixtureCodes, now: now)
 let legacyRates = Data(#"{"base":"EUR","rates":{"2026-07-21":{"USD":1.23,"JPY":120}}}"#.utf8)
 let migrated = try previous.restoring(legacyRates, codes: fixtureCodes, now: now)
@@ -108,6 +110,7 @@ precondition((try? cached.restoring(old, codes: fixtureCodes, now: now)) == nil)
 precondition(cached.latest.key == "2026-07-30" && cached.latest.prices["BTC"] == nil)
 precondition(cached.selecting(["USD", "VND"]).latest.key == "2026-07-31")
 precondition(cached.selecting(["USD", "KWD", "VND"]).latest.key == "2026-07-30")
+precondition(cached.latest.prices == updated.latest.prices)
 precondition(cached.convert(10, from: "USD", to: "VND") == 250000)
 precondition(cached.series(from: "KWD", to: "VND", period: 7).last?.id == cached.latest.key)
 precondition((try? previous.updating(sample, codes: Set(fixtureCodes),
