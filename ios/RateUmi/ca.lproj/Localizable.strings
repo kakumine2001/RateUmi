@@ -8,6 +8,7 @@
 "places" = "Nombre de decimals";
 "language" = "Idioma";
 "rates" = "Tipus de canvi de referència diaris";
+"commonCurrencies" = "Monedes habituals";
 "searchCurrency" = "Cerca per moneda o codi";
 "noCurrencies" = "No s’ha trobat cap moneda";
 "note" = "Només a títol orientatiu. Els tipus de canvi i les comissions dels bancs poden variar.";

@@ -8,6 +8,7 @@
 "places" = "Komakohtade arv";
 "language" = "Keel";
 "rates" = "Päevased viitekursid";
+"commonCurrencies" = "Levinud valuutad";
 "searchCurrency" = "Otsi valuutat või koodi";
 "noCurrencies" = "Valuutasid ei leitud";
 "note" = "Ainult teavituseks. Pankade kursid ja teenustasud võivad erineda.";

@@ -36,6 +36,45 @@ struct Currency: Decodable, Identifiable {
   }
 }
 
+struct CurrencyOptions {
+  struct Group: Identifiable {
+    let id: String
+    let currencies: [Currency]
+  }
+
+  private static let common = ["USD", "JPY", "CNY", "EUR", "HKD", "GBP", "KRW", "TWD", "AUD", "SGD"]
+  let popular: [Currency]
+  let groups: [Group]
+  let matches: [Currency]?
+
+  init(_ catalog: [Currency], selected: Set<String>, replacing: String?, query: String, locale: Locale) {
+    let available = catalog.filter { !selected.contains($0.code) || $0.code == replacing }
+    let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !term.isEmpty {
+      let code = term.uppercased()
+      func rank(_ item: Currency) -> Int {
+        if item.code == code { return 0 }
+        if item.code.hasPrefix(code) { return 1 }
+        return 2
+      }
+      matches = available.filter { $0.matches(term, in: locale) }.sorted {
+        (rank($0), $0.code) < (rank($1), $1.code)
+      }
+      popular = []
+      groups = []
+      return
+    }
+
+    matches = nil
+    var byCode = Dictionary(uniqueKeysWithValues: available.map { ($0.code, $0) })
+    popular = Self.common.compactMap { byCode.removeValue(forKey: $0) }
+    let sections = Dictionary(grouping: byCode.values) { String($0.code.prefix(1)) }
+    groups = sections.keys.sorted().map { letter in
+      Group(id: letter, currencies: sections[letter]!.sorted { $0.code < $1.code })
+    }
+  }
+}
+
 struct Quote: Identifiable {
   let id: String
   let date: Date

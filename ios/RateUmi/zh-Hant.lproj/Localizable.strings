@@ -8,6 +8,7 @@
 "places" = "小數位數";
 "language" = "語言";
 "rates" = "每日參考匯率";
+"commonCurrencies" = "常用幣別";
 "searchCurrency" = "搜尋幣別或代碼";
 "noCurrencies" = "找不到符合的幣別";
 "note" = "僅供參考，實際匯率及手續費以銀行報價為準。";

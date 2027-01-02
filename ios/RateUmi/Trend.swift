@@ -243,43 +243,64 @@ private struct CurrencyPicker: View {
   @State private var query = ""
 
   var body: some View {
-    let locale = store.locale
     let selected = Set(store.wallet.cards)
-    let results = store.currencies.filter {
-      (!selected.contains($0.code) || $0.code == replacing) && $0.matches(query, in: locale)
-    }
+    let options = CurrencyOptions(store.currencies, selected: selected, replacing: replacing,
+                                  query: query, locale: store.locale)
     List {
-      if query.isEmpty, let replacing, selected.count > 1 {
-        Button(store.t("remove") + " " + replacing, role: .destructive) {
-          store.wallet.remove(replacing, table: store.table)
-          dismiss()
+      if let matches = options.matches {
+        rows(matches)
+      } else {
+        if let replacing, selected.count > 1 {
+          Button(store.t("remove") + " " + replacing, role: .destructive) {
+            store.wallet.remove(replacing, table: store.table)
+            dismiss()
+          }
         }
-      }
-      ForEach(results) { currency in
-        Button {
-          store.wallet.set(currency.code, replacing: replacing)
-          dismiss()
-        } label: {
-          HStack {
-            Text(currency.flag).font(.title)
-            Text(currency.code).bold()
-            Text(currency.name(in: locale)).foregroundStyle(.secondary)
-            Spacer()
-            if currency.code == replacing {
-              Image(systemName: "checkmark").foregroundStyle(Color.rateUmi)
-            }
-          }.padding(.vertical, 5)
-        }.foregroundStyle(.white)
-          .accessibilityIdentifier("currency-" + currency.code)
+        if !options.popular.isEmpty {
+          section(store.t("commonCurrencies"), index: "★", currencies: options.popular)
+        }
+        ForEach(options.groups) { group in
+          section(group.id, index: group.id, currencies: group.currencies)
+        }
       }
     }
     .overlay {
-      if results.isEmpty {
+      if options.matches?.isEmpty == true {
         ContentUnavailableView(store.t("noCurrencies"), systemImage: "magnifyingglass")
       }
     }
     .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
                 prompt: Text(store.t("searchCurrency")))
+  }
+
+  @ViewBuilder
+  private func section(_ title: String, index: String, currencies: [Currency]) -> some View {
+    let content = Section(title) { rows(currencies) }
+    if #available(iOS 26, *) {
+      content.sectionIndexLabel(index)
+    } else {
+      content
+    }
+  }
+
+  private func rows(_ results: [Currency]) -> some View {
+    ForEach(results) { currency in
+      Button {
+        store.wallet.set(currency.code, replacing: replacing)
+        dismiss()
+      } label: {
+        HStack {
+          Text(currency.flag).font(.title)
+          Text(currency.code).bold()
+          Text(currency.name(in: store.locale)).foregroundStyle(.secondary)
+          Spacer()
+          if currency.code == replacing {
+            Image(systemName: "checkmark").foregroundStyle(Color.rateUmi)
+          }
+        }.padding(.vertical, 5)
+      }.foregroundStyle(.white)
+        .accessibilityIdentifier("currency-" + currency.code)
+    }
   }
 }
 

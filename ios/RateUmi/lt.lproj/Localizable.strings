@@ -8,6 +8,7 @@
 "places" = "Skaitmenys po kablelio";
 "language" = "Kalba";
 "rates" = "Dienos orientaciniai valiutų kursai";
+"commonCurrencies" = "Dažniausios valiutos";
 "searchCurrency" = "Ieškoti valiutos arba kodo";
 "noCurrencies" = "Valiutų nerasta";
 "note" = "Tik informaciniais tikslais. Bankų kursai ir mokesčiai gali skirtis.";

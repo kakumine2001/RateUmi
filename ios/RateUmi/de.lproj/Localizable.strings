@@ -8,6 +8,7 @@
 "places" = "Nachkommastellen";
 "language" = "Sprache";
 "rates" = "Tägliche Referenzkurse";
+"commonCurrencies" = "Häufig verwendete Währungen";
 "searchCurrency" = "Währung oder Code suchen";
 "noCurrencies" = "Keine Währungen gefunden";
 "note" = "Nur zur Orientierung. Wechselkurse und Gebühren der Banken können abweichen.";

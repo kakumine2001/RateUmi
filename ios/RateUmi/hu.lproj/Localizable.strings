@@ -8,6 +8,7 @@
 "places" = "Tizedesjegyek száma";
 "language" = "Nyelv";
 "rates" = "Napi referenciaárfolyamok";
+"commonCurrencies" = "Gyakori pénznemek";
 "searchCurrency" = "Pénznem vagy kód keresése";
 "noCurrencies" = "Nincs találat";
 "note" = "Csak tájékoztató jellegű. A banki árfolyamok és díjak eltérhetnek.";

@@ -8,6 +8,7 @@
 "places" = "Antal decimaler";
 "language" = "Språk";
 "rates" = "Dagliga referenskurser";
+"commonCurrencies" = "Vanliga valutor";
 "searchCurrency" = "Sök efter valuta eller kod";
 "noCurrencies" = "Inga valutor hittades";
 "note" = "Endast vägledande. Bankernas kurser och avgifter kan variera.";

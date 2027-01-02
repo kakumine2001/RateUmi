@@ -8,6 +8,7 @@
 "places" = "Số chữ số thập phân";
 "language" = "Ngôn ngữ";
 "rates" = "Tỷ giá tham chiếu hằng ngày";
+"commonCurrencies" = "Tiền tệ phổ biến";
 "searchCurrency" = "Tìm tên hoặc mã tiền tệ";
 "noCurrencies" = "Không tìm thấy loại tiền tệ nào";
 "note" = "Chỉ để tham khảo. Tỷ giá và phí của ngân hàng có thể khác.";

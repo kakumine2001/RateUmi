@@ -24,6 +24,25 @@ precondition(currency("AED").matches("dirham", in: zh))
 precondition(currency("EUR").matches("德国", in: zh))
 precondition(currency("USD").matches("美金", in: zh))
 precondition(!currency("JPY").matches("xyz", in: zh))
+func options(_ query: String, selected: Set<String> = [], replacing: String? = nil) -> CurrencyOptions {
+  CurrencyOptions(list.reversed(), selected: selected, replacing: replacing, query: query, locale: zh)
+}
+let picker = options(" ")
+let popular = picker.popular.map(\.code)
+let alphabetical = picker.groups.flatMap { $0.currencies.map(\.code) }
+precondition(picker.matches == nil && popular.prefix(2) == ["USD", "JPY"])
+precondition(alphabetical == alphabetical.sorted() && (popular + alphabetical).sorted() == codes.sorted())
+precondition(picker.groups.allSatisfy { group in
+  group.currencies.allSatisfy { $0.code.hasPrefix(group.id) }
+})
+let choosing = options("", selected: ["USD", "AED", "JPY"], replacing: "JPY")
+precondition(choosing.popular.first?.code == "JPY" && !choosing.popular.contains { $0.code == "USD" })
+precondition(!choosing.groups.flatMap(\.currencies).contains { $0.code == "AED" })
+precondition(options("", selected: Set(popular)).popular.isEmpty)
+precondition(options(" jpy ").matches?.first?.code == "JPY")
+precondition(options("usd", selected: ["USD"]).matches?.isEmpty == true)
+precondition(options("usd", selected: ["USD"], replacing: "USD").matches?.first?.code == "USD")
+precondition(options("zzzz").matches?.isEmpty == true)
 precondition(Currency.pair(list, zone: "Asia/Taipei") == ["USD", "TWD"])
 precondition(Currency.pair(list, zone: "Asia/Dubai") == ["USD", "AED"])
 precondition(Currency.pair(list, zone: "Asia/Ho_Chi_Minh") == ["USD", "VND"])

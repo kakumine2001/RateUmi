@@ -8,6 +8,7 @@
 "places" = "Miejsca po przecinku";
 "language" = "Język";
 "rates" = "Dzienne kursy referencyjne";
+"commonCurrencies" = "Popularne waluty";
 "searchCurrency" = "Szukaj waluty lub kodu";
 "noCurrencies" = "Nie znaleziono walut";
 "note" = "Kursy mają charakter orientacyjny. Kursy i opłaty bankowe mogą się różnić.";

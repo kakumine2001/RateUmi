@@ -8,6 +8,7 @@
 "places" = "Decimales";
 "language" = "Idioma";
 "rates" = "Tipos de cambio de referencia diarios";
+"commonCurrencies" = "Monedas habituales";
 "searchCurrency" = "Buscar por moneda o código";
 "noCurrencies" = "No se encontraron monedas";
 "note" = "Solo a título orientativo. Los tipos de cambio y las comisiones bancarias pueden variar.";

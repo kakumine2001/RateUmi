@@ -8,6 +8,7 @@
 "places" = "Număr de zecimale";
 "language" = "Limbă";
 "rates" = "Cursuri zilnice de referință";
+"commonCurrencies" = "Monede uzuale";
 "searchCurrency" = "Caută după monedă sau cod";
 "noCurrencies" = "Nu s-au găsit monede";
 "note" = "Doar cu titlu informativ. Cursurile și comisioanele bancare pot varia.";

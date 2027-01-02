@@ -8,6 +8,7 @@
 "places" = "小数点以下の桁数";
 "language" = "言語";
 "rates" = "毎日の参考レート";
+"commonCurrencies" = "よく使われる通貨";
 "searchCurrency" = "通貨名またはコードで検索";
 "noCurrencies" = "該当する通貨がありません";
 "note" = "参考値です。実際のレートと手数料は銀行にご確認ください。";

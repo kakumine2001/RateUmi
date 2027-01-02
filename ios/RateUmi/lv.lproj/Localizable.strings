@@ -8,6 +8,7 @@
 "places" = "Zīmes aiz komata";
 "language" = "Valoda";
 "rates" = "Dienas atsauces kursi";
+"commonCurrencies" = "Biežāk lietotās valūtas";
 "searchCurrency" = "Meklēt valūtu vai kodu";
 "noCurrencies" = "Valūtas nav atrastas";
 "note" = "Tikai informatīviem nolūkiem. Banku kursi un komisijas maksas var atšķirties.";

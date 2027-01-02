@@ -8,6 +8,7 @@
 "places" = "Počet desatinných miest";
 "language" = "Jazyk";
 "rates" = "Denné referenčné kurzy";
+"commonCurrencies" = "Bežné meny";
 "searchCurrency" = "Hľadať menu alebo kód";
 "noCurrencies" = "Nenašli sa žiadne meny";
 "note" = "Len na orientáciu. Kurzy a poplatky bánk sa môžu líšiť.";

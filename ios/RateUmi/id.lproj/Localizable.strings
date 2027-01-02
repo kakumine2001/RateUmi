@@ -8,6 +8,7 @@
 "places" = "Jumlah angka desimal";
 "language" = "Bahasa";
 "rates" = "Kurs acuan harian";
+"commonCurrencies" = "Mata uang populer";
 "searchCurrency" = "Cari mata uang atau kode";
 "noCurrencies" = "Mata uang tidak ditemukan";
 "note" = "Hanya sebagai acuan. Kurs dan biaya bank dapat berbeda.";

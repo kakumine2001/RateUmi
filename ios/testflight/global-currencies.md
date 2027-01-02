@@ -1,1 +1,1 @@
-Search for TWD, Vietnamese dong or AED, then add and replace cards. Switch the base and compare 7-, 30- and 90-day charts. Refresh, reopen offline and check that your cards, rates and history are still available.
+Check popular currencies and alphabetical sections. Search for TWD, Vietnamese dong or AED, then add and replace cards. Switch the base and compare 7-, 30- and 90-day charts. Refresh, reopen offline and check that your cards, rates and history are still available.

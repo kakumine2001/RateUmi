@@ -8,6 +8,7 @@
 "places" = "Decimalen";
 "language" = "Taal";
 "rates" = "Dagelijkse referentiekoersen";
+"commonCurrencies" = "Veelgebruikte valuta’s";
 "searchCurrency" = "Zoek valuta of code";
 "noCurrencies" = "Geen valuta’s gevonden";
 "note" = "Alleen ter indicatie. Wisselkoersen en bankkosten kunnen afwijken.";

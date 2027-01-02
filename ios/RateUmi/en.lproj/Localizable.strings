@@ -8,6 +8,7 @@
 "places" = "Decimal places";
 "language" = "Language";
 "rates" = "Daily reference rates";
+"commonCurrencies" = "Popular currencies";
 "searchCurrency" = "Search currencies or codes";
 "noCurrencies" = "No currencies found";
 "note" = "Indicative only. Bank rates and fees may differ.";
