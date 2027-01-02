@@ -1,9 +1,29 @@
 import Foundation
 
 struct Currency: Decodable, Identifiable {
-  let code, flag, symbol, zh: String
+  let code, flag, symbol, zh, en: String
+  let ja: String?
+  let aliases: [String]?
   let locations: [String]
   var id: String { code }
+
+  func name(in locale: Locale) -> String {
+    if locale.identifier == "zh-Hans" { return zh }
+    if locale.language.languageCode == "ja", let ja { return ja }
+    if let name = locale.localizedString(forCurrencyCode: code), name != code { return name }
+    return en
+  }
+
+  func matches(_ query: String, in locale: Locale) -> Bool {
+    let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    if term.isEmpty || code.contains(term.uppercased()) { return true }
+    let names = [zh, en, symbol, flag, name(in: locale)] + (aliases ?? [])
+    if names.contains(where: { $0.localizedStandardContains(term) }) { return true }
+    return locations.contains { region in
+      guard region.count == 2 else { return false }
+      return locale.localizedString(forRegionCode: region)?.localizedStandardContains(term) == true
+    }
+  }
 
   static func pair(
     _ currencies: [Currency], zone: String = TimeZone.current.identifier,
@@ -16,6 +36,45 @@ struct Currency: Decodable, Identifiable {
   }
 }
 
+struct CurrencyOptions {
+  struct Group: Identifiable {
+    let id: String
+    let currencies: [Currency]
+  }
+
+  private static let common = ["USD", "JPY", "CNY", "EUR", "HKD", "GBP", "KRW", "TWD", "AUD", "SGD"]
+  let popular: [Currency]
+  let groups: [Group]
+  let matches: [Currency]?
+
+  init(_ catalog: [Currency], selected: Set<String>, replacing: String?, query: String, locale: Locale) {
+    let available = catalog.filter { !selected.contains($0.code) || $0.code == replacing }
+    let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !term.isEmpty {
+      let code = term.uppercased()
+      func rank(_ item: Currency) -> Int {
+        if item.code == code { return 0 }
+        if item.code.hasPrefix(code) { return 1 }
+        return 2
+      }
+      matches = available.filter { $0.matches(term, in: locale) }.sorted {
+        (rank($0), $0.code) < (rank($1), $1.code)
+      }
+      popular = []
+      groups = []
+      return
+    }
+
+    matches = nil
+    var byCode = Dictionary(uniqueKeysWithValues: available.map { ($0.code, $0) })
+    popular = Self.common.compactMap { byCode.removeValue(forKey: $0) }
+    let sections = Dictionary(grouping: byCode.values) { String($0.code.prefix(1)) }
+    groups = sections.keys.sorted().map { letter in
+      Group(id: letter, currencies: sections[letter]!.sorted { $0.code < $1.code })
+    }
+  }
+}
+
 struct Quote: Identifiable {
   let id: String
   let date: Date
@@ -24,17 +83,25 @@ struct Quote: Identifiable {
 }
 
 struct Table {
-  struct Response: Decodable {
+  // The bundle and cache use one map per date. Frankfurter v2 sends one row per quote.
+  private struct Response: Codable {
     let base: String
     let rates: [String: [String: Decimal]]
   }
+
+  private struct Row: Decodable {
+    let date, base, quote: String
+    let rate: Decimal
+  }
+
   struct Day {
     let key: String
     let date: Date
     let prices: [String: Decimal]
   }
   let days: [Day]
-  var latest: Day { days[days.count - 1] }
+  private(set) var latest: Day
+
   static func iso() -> DateFormatter {
     let f = DateFormatter()
     f.locale = Locale(identifier: "en_US_POSIX")
@@ -43,19 +110,107 @@ struct Table {
     return f
   }
 
+  static func url(now: Date) -> URL {
+    let start = iso().string(from: now.addingTimeInterval(-100 * 86400))
+    return URL(string: "https://api.frankfurter.dev/v2/rates?from=\(start)")!
+  }
+
   init(_ data: Data, codes: [String]) throws {
     let response = try JSONDecoder().decode(Response.self, from: data)
     guard response.base == "EUR" else { throw CocoaError(.fileReadCorruptFile) }
+    try self.init(rates: response.rates, codes: Set(codes))
+  }
+
+  private init(rates: [String: [String: Decimal]], codes: Set<String>) throws {
     let iso = Self.iso()
-    days = response.rates.keys.sorted().compactMap { key in
+    days = rates.keys.sorted().compactMap { key in
       guard let date = iso.date(from: key), iso.string(from: date) == key,
-        var prices = response.rates[key]
+        let prices = rates[key], prices["EUR"] == 1,
+        prices.values.allSatisfy({ $0.isFinite && $0 > 0 })
       else { return nil }
-      prices["EUR"] = 1
-      guard codes.allSatisfy({ (prices[$0] ?? 0) > 0 }) else { return nil }
       return Day(key: key, date: date, prices: prices)
     }
-    guard days.count >= 20 else { throw CocoaError(.fileReadCorruptFile) }
+    let complete = days.filter { codes.isSubset(of: $0.prices.keys) }
+    guard complete.count >= 20, let last = complete.last else {
+      throw CocoaError(.fileReadCorruptFile)
+    }
+    latest = last
+  }
+
+  // Use the same fixing for every visible card, even when switching the base.
+  func selecting(_ cards: [String]) -> Table {
+    var result = self
+    if let day = days.last(where: { day in cards.allSatisfy { day.prices[$0] != nil } }) {
+      result.latest = day
+    }
+    return result
+  }
+
+  func encoded() throws -> Data {
+    let rates = Dictionary(uniqueKeysWithValues: days.map { ($0.key, $0.prices) })
+    return try JSONEncoder().encode(Response(base: "EUR", rates: rates))
+  }
+
+  // v1 cache files contain ECB quotes without an explicit EUR leg. Preserve newer
+  // trading days on an offline upgrade, keeping the bundled cross rates intact.
+  func restoring(_ data: Data, codes: [String], now: Date) throws -> Table {
+    let response = try JSONDecoder().decode(Response.self, from: data)
+    guard response.base == "EUR" else { throw CocoaError(.fileReadCorruptFile) }
+    let today = Self.iso().string(from: now)
+    var rates = response.rates.filter { $0.key <= today }
+    if rates.values.allSatisfy({ $0["EUR"] == nil }) {
+      let available = Set(codes)
+      rates = rates.filter { $0.key > days.last!.key && $0.value["USD"] != nil }
+      guard !rates.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+      for key in rates.keys {
+        rates[key] = rates[key]?.filter { available.contains($0.key) }
+        rates[key]?["EUR"] = 1
+      }
+      for day in days { rates[day.key] = day.prices }
+    }
+    let cached = try Table(rates: rates, codes: Set(codes))
+    guard cached.days.last!.key >= days.last!.key, cached.latest.key >= latest.key else {
+      throw CocoaError(.fileReadCorruptFile)
+    }
+    return cached
+  }
+
+  func updating(_ data: Data, codes: Set<String>, now: Date) throws -> Table {
+    let rows = try JSONDecoder().decode([Row].self, from: data)
+    let iso = Self.iso()
+    let today = iso.string(from: now)
+    var incoming = [String: [String: Decimal]]()
+    for row in rows where codes.contains(row.quote) && row.date <= today {
+      guard row.base == "EUR", row.rate.isFinite, row.rate > 0,
+        row.quote != "EUR" || row.rate == 1, incoming[row.date]?[row.quote] == nil
+      else { throw URLError(.badServerResponse) }
+      incoming[row.date, default: [:]][row.quote] = row.rate
+    }
+    // Keep the recent window plus complete dates for offline use if a provider stops
+    // reporting a currency. A missing code must not block updates to the others.
+    let cutoff = iso.string(from: now.addingTimeInterval(-100 * 86400))
+    let validKeys = incoming.keys.filter { key in
+      guard key >= cutoff, let date = iso.date(from: key), iso.string(from: date) == key,
+        let prices = incoming[key] else { return false }
+      return prices.keys.contains { $0 != "EUR" }
+    }
+    guard validKeys.count >= 20, let last = validKeys.max(), last >= days.last!.key,
+      last >= iso.string(from: now.addingTimeInterval(-7 * 86400))
+    else { throw URLError(.badServerResponse) }
+
+    var merged = [String: [String: Decimal]]()
+    for key in validKeys {
+      merged[key] = incoming[key]
+      merged[key]?["EUR"] = 1
+    }
+    var backups = 0
+    for day in days.reversed() {
+      let complete = codes.isSubset(of: day.prices.keys)
+      if day.key < cutoff && (!complete || backups >= 20) { continue }
+      if complete { backups += 1 }
+      merged[day.key, default: [:]].merge(day.prices) { current, _ in current }
+    }
+    return try Table(rates: merged, codes: codes)
   }
 
   func convert(_ amount: Decimal, from: String, to: String) -> Decimal {
@@ -65,8 +220,10 @@ struct Table {
 
   func series(from: String, to: String, period: Int) -> [Quote] {
     let start = latest.date.addingTimeInterval(-86400 * Double(period))
-    return days.filter { $0.date >= start }.map {
-      Quote(id: $0.key, date: $0.date, rate: $0.prices[to]! / $0.prices[from]!)
+    return days.compactMap { day in
+      guard day.date >= start, day.date <= latest.date,
+        let base = day.prices[from], let quote = day.prices[to] else { return nil }
+      return Quote(id: day.key, date: day.date, rate: quote / base)
     }
   }
 }
@@ -104,7 +261,7 @@ enum Money {
     var rounded = Decimal()
     repeat {
       NSDecimalRound(&rounded, &n, digits, .plain)
-      if rounded != 0 || n == 0 || digits >= 10 { break }
+      if rounded != 0 || n == 0 || digits >= 18 { break }
       digits += 1
     } while true
     let pieces = NSDecimalNumber(decimal: rounded).stringValue.split(separator: ".")

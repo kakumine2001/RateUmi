@@ -7,7 +7,10 @@
 "settings" = "Asetukset";
 "places" = "Desimaalien määrä";
 "language" = "Kieli";
-"rates" = "EKP:n päivittäiset viitekurssit";
+"rates" = "Päivittäiset viitekurssit";
+"commonCurrencies" = "Yleiset valuutat";
+"searchCurrency" = "Hae valuuttaa tai koodia";
+"noCurrencies" = "Valuuttoja ei löytynyt";
 "note" = "Vain ohjeellisia. Pankkien kurssit ja palvelumaksut voivat vaihdella.";
 "bundled" = "Sovelluksen mukana tulevat kurssit";
 "cached" = "Välimuistissa";

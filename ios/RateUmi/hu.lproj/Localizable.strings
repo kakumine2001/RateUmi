@@ -7,7 +7,10 @@
 "settings" = "Beállítások";
 "places" = "Tizedesjegyek száma";
 "language" = "Nyelv";
-"rates" = "Az EKB napi referenciaárfolyamai";
+"rates" = "Napi referenciaárfolyamok";
+"commonCurrencies" = "Gyakori pénznemek";
+"searchCurrency" = "Pénznem vagy kód keresése";
+"noCurrencies" = "Nincs találat";
 "note" = "Csak tájékoztató jellegű. A banki árfolyamok és díjak eltérhetnek.";
 "bundled" = "Beépített árfolyamok";
 "cached" = "Gyorsítótárból";

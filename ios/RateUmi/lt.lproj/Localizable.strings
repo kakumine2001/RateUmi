@@ -7,7 +7,10 @@
 "settings" = "Nustatymai";
 "places" = "Skaitmenys po kablelio";
 "language" = "Kalba";
-"rates" = "ECB dienos orientaciniai valiutų kursai";
+"rates" = "Dienos orientaciniai valiutų kursai";
+"commonCurrencies" = "Dažniausios valiutos";
+"searchCurrency" = "Ieškoti valiutos arba kodo";
+"noCurrencies" = "Valiutų nerasta";
 "note" = "Tik informaciniais tikslais. Bankų kursai ir mokesčiai gali skirtis.";
 "bundled" = "Programėlėje pateikti kursai";
 "cached" = "Iš podėlio";

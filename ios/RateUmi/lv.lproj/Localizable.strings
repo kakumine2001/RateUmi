@@ -7,7 +7,10 @@
 "settings" = "Iestatījumi";
 "places" = "Zīmes aiz komata";
 "language" = "Valoda";
-"rates" = "ECB dienas atsauces kursi";
+"rates" = "Dienas atsauces kursi";
+"commonCurrencies" = "Biežāk lietotās valūtas";
+"searchCurrency" = "Meklēt valūtu vai kodu";
+"noCurrencies" = "Valūtas nav atrastas";
 "note" = "Tikai informatīviem nolūkiem. Banku kursi un komisijas maksas var atšķirties.";
 "bundled" = "Iebūvētie kursi";
 "cached" = "No kešatmiņas";

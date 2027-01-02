@@ -7,7 +7,10 @@
 "settings" = "Ajustes";
 "places" = "Casas decimais";
 "language" = "Idioma";
-"rates" = "Taxas de referência diárias do BCE";
+"rates" = "Taxas de referência diárias";
+"commonCurrencies" = "Moedas mais usadas";
+"searchCurrency" = "Pesquisar moeda ou código";
+"noCurrencies" = "Nenhuma moeda encontrada";
 "note" = "Apenas para referência. As taxas de câmbio e as tarifas bancárias podem variar.";
 "bundled" = "Taxas incluídas";
 "cached" = "Em cache";

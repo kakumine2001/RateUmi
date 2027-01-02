@@ -7,7 +7,10 @@
 "settings" = "Seaded";
 "places" = "Komakohtade arv";
 "language" = "Keel";
-"rates" = "EKP päevased viitekursid";
+"rates" = "Päevased viitekursid";
+"commonCurrencies" = "Levinud valuutad";
+"searchCurrency" = "Otsi valuutat või koodi";
+"noCurrencies" = "Valuutasid ei leitud";
 "note" = "Ainult teavituseks. Pankade kursid ja teenustasud võivad erineda.";
 "bundled" = "Rakendusega kaasas olevad kursid";
 "cached" = "Vahemälust";

@@ -7,7 +7,10 @@
 "settings" = "Postavke";
 "places" = "Broj decimala";
 "language" = "Jezik";
-"rates" = "Dnevni referentni tečajevi ESB-a";
+"rates" = "Dnevni referentni tečajevi";
+"commonCurrencies" = "Često korištene valute";
+"searchCurrency" = "Traži valutu ili oznaku";
+"noCurrencies" = "Nema pronađenih valuta";
 "note" = "Samo u informativne svrhe. Bankovni tečajevi i naknade mogu se razlikovati.";
 "bundled" = "Ugrađeni tečajevi";
 "cached" = "Iz predmemorije";

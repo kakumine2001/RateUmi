@@ -7,7 +7,10 @@
 "settings" = "Innstillinger";
 "places" = "Antall desimaler";
 "language" = "Språk";
-"rates" = "ESBs daglige referansekurser";
+"rates" = "Daglige referansekurser";
+"commonCurrencies" = "Vanlige valutaer";
+"searchCurrency" = "Søk etter valuta eller kode";
+"noCurrencies" = "Ingen valutaer funnet";
 "note" = "Kun veiledende. Bankenes kurser og gebyrer kan variere.";
 "bundled" = "Medfølgende kurser";
 "cached" = "Mellomlagret";

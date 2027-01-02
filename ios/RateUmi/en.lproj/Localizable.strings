@@ -7,7 +7,10 @@
 "settings" = "Settings";
 "places" = "Decimal places";
 "language" = "Language";
-"rates" = "ECB daily reference rates";
+"rates" = "Daily reference rates";
+"commonCurrencies" = "Popular currencies";
+"searchCurrency" = "Search currencies or codes";
+"noCurrencies" = "No currencies found";
 "note" = "Indicative only. Bank rates and fees may differ.";
 "bundled" = "Bundled rates";
 "cached" = "Cached";

@@ -7,7 +7,10 @@
 "settings" = "Indstillinger";
 "places" = "Antal decimaler";
 "language" = "Sprog";
-"rates" = "ECB’s daglige referencekurser";
+"rates" = "Daglige referencekurser";
+"commonCurrencies" = "Ofte brugte valutaer";
+"searchCurrency" = "Søg efter valuta eller kode";
+"noCurrencies" = "Ingen valutaer fundet";
 "note" = "Kun vejledende. Bankernes kurser og gebyrer kan variere.";
 "bundled" = "Medfølgende kurser";
 "cached" = "I cache";

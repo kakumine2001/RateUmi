@@ -7,7 +7,10 @@
 "settings" = "Configuració";
 "places" = "Nombre de decimals";
 "language" = "Idioma";
-"rates" = "Tipus de canvi de referència diaris del BCE";
+"rates" = "Tipus de canvi de referència diaris";
+"commonCurrencies" = "Monedes habituals";
+"searchCurrency" = "Cerca per moneda o codi";
+"noCurrencies" = "No s’ha trobat cap moneda";
 "note" = "Només a títol orientatiu. Els tipus de canvi i les comissions dels bancs poden variar.";
 "bundled" = "Tipus de canvi inclosos a l’app";
 "cached" = "De la memòria cau";

@@ -8,7 +8,8 @@ final class Store {
   var wallet: Wallet {
     didSet { UserDefaults.standard.set(try? JSONEncoder().encode(wallet), forKey: "wallet") }
   }
-  var table: Table
+  private var history: Table
+  var table: Table { history.selecting(wallet.cards) }
   var status = "bundled"
   var failed = false
   var busy = false
@@ -26,7 +27,7 @@ final class Store {
       from: Data(contentsOf: bundle.url(forResource: "Currencies", withExtension: "json")!))
     currencies = list
     let codes = list.map(\.code)
-    table = try! Table(
+    history = try! Table(
       Data(contentsOf: bundle.url(forResource: "Rates", withExtension: "json")!), codes: codes)
     if let data = UserDefaults.standard.data(forKey: "wallet"),
       let saved = try? JSONDecoder().decode(Wallet.self, from: data),
@@ -40,10 +41,8 @@ final class Store {
     } else {
       wallet = Wallet(pair: Currency.pair(list))
     }
-    if let cached = try? Table(Data(contentsOf: cache), codes: codes),
-      cached.latest.key >= table.latest.key
-    {
-      table = cached
+    if let cached = try? history.restoring(Data(contentsOf: cache), codes: codes, now: Date()) {
+      history = cached
       status = "cached"
     }
   }
@@ -69,7 +68,7 @@ final class Store {
     guard !busy else { return }
     let defaults = UserDefaults.standard
     if !force, status != "bundled",
-      let checked = defaults.object(forKey: "checked") as? Date,
+      let checked = defaults.object(forKey: "checkedV2") as? Date,
       (0..<3600).contains(Date().timeIntervalSince(checked))
     {
       return
@@ -77,20 +76,24 @@ final class Store {
     busy = true
     defer { busy = false }
     do {
-      let start = Table.iso().string(from: Date().addingTimeInterval(-100 * 86400))
-      let url = URL(string: "https://api.frankfurter.dev/v1/\(start)..")!
+      let now = Date()
+      let url = Table.url(now: now)
       let (data, response) = try await URLSession.shared.data(
         for: URLRequest(url: url, timeoutInterval: 15))
       guard (response as? HTTPURLResponse)?.statusCode == 200 else {
         throw URLError(.badServerResponse)
       }
-      let next = try Table(data, codes: currencies.map(\.code))
-      guard next.latest.key >= table.latest.key else { throw URLError(.badServerResponse) }
-      try FileManager.default.createDirectory(
-        at: cache.deletingLastPathComponent(), withIntermediateDirectories: true)
-      try data.write(to: cache, options: .atomic)
-      table = next
-      defaults.set(Date(), forKey: "checked")
+      let codes = Set(currencies.map(\.code))
+      let previous = history
+      let file = cache
+      history = try await Task.detached(priority: .utility) {
+        let next = try previous.updating(data, codes: codes, now: now)
+        try FileManager.default.createDirectory(
+          at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try next.encoded().write(to: file, options: .atomic)
+        return next
+      }.value
+      defaults.set(Date(), forKey: "checkedV2")
       status = "synced"
       failed = false
     } catch { failed = true }
@@ -314,6 +317,8 @@ struct Home: View {
         Spacer(minLength: 0)
         HStack(spacing: 6) {
           Text(currency.symbol).font(.system(size: 32, weight: .medium)).opacity(0.7)
+            .lineLimit(1).minimumScaleFactor(0.5).frame(maxWidth: 64, alignment: .leading)
+            .fixedSize(horizontal: true, vertical: false)
             .onTapGesture {
               finish()
               store.wallet.activate(code, table: store.table)
@@ -368,7 +373,13 @@ struct Landmark: View {
       let ink = active ? Color.brown.opacity(0.72) : Color.white.opacity(0.24)
       Circle().fill(.white.opacity(0.05)).stroke(ink.opacity(0.45))
         .frame(width: h, height: h).offset(x: h * 0.19, y: h * 0.05)
-      Image(code).renderingMode(.template).resizable().foregroundStyle(ink)
+      Group {
+        if let image = UIImage(named: code) {
+          Image(uiImage: image).renderingMode(.template).resizable()
+        } else {
+          Image(systemName: "globe").resizable().scaledToFit()
+        }
+      }.foregroundStyle(ink)
         .frame(width: h * 0.97, height: h * 0.75).offset(x: h * 0.13, y: h * 0.23)
       if active {
         Ellipse().stroke(.white.opacity(0.8), lineWidth: 1.2)

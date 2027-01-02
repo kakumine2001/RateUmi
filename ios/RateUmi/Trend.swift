@@ -137,7 +137,7 @@ struct Trend: View {
   }
 
   func price(_ p: Quote) -> String {
-    Money.format(p.rate, min(10, max(2, 5 - Int(Foundation.floor(log10(p.value))))))
+    Money.format(p.rate, min(14, max(2, 5 - Int(Foundation.floor(log10(p.value))))))
   }
 
   func quote(_ p: Quote) -> String { "1 " + store.wallet.base + " = " + price(p) + " " + target }
@@ -228,41 +228,78 @@ struct Panel: View {
             }
           }
         case .add, .choose:
-          List {
-            if let replacing, store.wallet.cards.count > 1 {
-              Button(store.t("remove") + " " + replacing, role: .destructive) {
-                store.wallet.remove(replacing, table: store.table)
-                dismiss()
-              }
-            }
-            ForEach(
-              store.currencies.filter {
-                !store.wallet.cards.contains($0.code) || $0.code == replacing
-              }
-            ) { c in
-              Button {
-                store.wallet.set(c.code, replacing: replacing)
-                dismiss()
-              } label: {
-                HStack {
-                  Text(c.flag).font(.title)
-                  Text(c.code).bold()
-                  Text(
-                    store.wallet.language == "zh-Hans"
-                      ? c.zh : store.locale.localizedString(forCurrencyCode: c.code) ?? c.code
-                  )
-                  .foregroundStyle(.secondary)
-                  Spacer()
-                  if c.code == replacing {
-                    Image(systemName: "checkmark").foregroundStyle(Color.rateUmi)
-                  }
-                }.padding(.vertical, 5)
-              }.foregroundStyle(.white)
-            }
-          }
+          CurrencyPicker(store: store, replacing: replacing)
         }
       }.navigationTitle(store.t(page.rawValue))
         .toolbar { Button(store.t("done")) { dismiss() } }
+    }
+  }
+}
+
+private struct CurrencyPicker: View {
+  let store: Store
+  let replacing: String?
+  @Environment(\.dismiss) private var dismiss
+  @State private var query = ""
+
+  var body: some View {
+    let selected = Set(store.wallet.cards)
+    let options = CurrencyOptions(store.currencies, selected: selected, replacing: replacing,
+                                  query: query, locale: store.locale)
+    List {
+      if let matches = options.matches {
+        rows(matches)
+      } else {
+        if let replacing, selected.count > 1 {
+          Button(store.t("remove") + " " + replacing, role: .destructive) {
+            store.wallet.remove(replacing, table: store.table)
+            dismiss()
+          }
+        }
+        if !options.popular.isEmpty {
+          section(store.t("commonCurrencies"), index: "★", currencies: options.popular)
+        }
+        ForEach(options.groups) { group in
+          section(group.id, index: group.id, currencies: group.currencies)
+        }
+      }
+    }
+    .overlay {
+      if options.matches?.isEmpty == true {
+        ContentUnavailableView(store.t("noCurrencies"), systemImage: "magnifyingglass")
+      }
+    }
+    .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                prompt: Text(store.t("searchCurrency")))
+  }
+
+  @ViewBuilder
+  private func section(_ title: String, index: String, currencies: [Currency]) -> some View {
+    let content = Section(title) { rows(currencies) }
+    if #available(iOS 26, *) {
+      content.sectionIndexLabel(index)
+    } else {
+      content
+    }
+  }
+
+  private func rows(_ results: [Currency]) -> some View {
+    ForEach(results) { currency in
+      Button {
+        store.wallet.set(currency.code, replacing: replacing)
+        dismiss()
+      } label: {
+        HStack {
+          Text(currency.flag).font(.title)
+          Text(currency.code).bold()
+          Text(currency.name(in: store.locale)).foregroundStyle(.secondary)
+          Spacer()
+          if currency.code == replacing {
+            Image(systemName: "checkmark").foregroundStyle(Color.rateUmi)
+          }
+        }.padding(.vertical, 5)
+      }.foregroundStyle(.white)
+        .accessibilityIdentifier("currency-" + currency.code)
     }
   }
 }
